@@ -1,0 +1,61 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import { SITE_DESCRIPTION, SITE_TITLE } from "@data/consts";
+import HeroImage from "@assets/pictures/parelhoenderhoeve-2.jpg";
+import { Image } from "astro:assets";
+
+import dagbesteding1 from "@assets/pictures/db-fietsen.jpeg";
+import dagbesteding2 from "@assets/pictures/db-houtwerk.jpeg";
+import dagbesteding3 from "@assets/pictures/db-schilderijSebas.jpg";
+---
+
+<BaseLayout
+  pageTitle={SITE_TITLE}
+  pageDescription={SITE_DESCRIPTION}
+  heroImage={HeroImage}
+>
+  <h1>Ambulante begeleiding</h1>
+  <h2>woon/zorginstelling de Parelhoenderhoeve</h2>
+
+  <p>
+    Het is mogelijk om ambulante begeleiding te ontvangen bij de
+    Parelhoenderhoeve. Denk aan ondersteunen met het huishouden of zorgen voor
+    een goede dagstructuur. Het meest voor de hand liggend is dat iemand
+    uitstroomd van beschermd wonen bij de Parelhoenderhoeve, in de buurt een
+    woning vindt, maar nog niet geheel zelfstandig kan wonen.
+  </p>
+
+  <p>Informeer naar de mogelijkheden via de contactpagina</p>
+  
+</BaseLayout>
+
+<style>
+  .container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+  }
+
+  .foto {
+    flex: none;
+    width: 100%;
+    height: auto;
+  }
+  .fototop {
+    display: block;
+    margin: auto;
+    width: 70%;
+    height: auto;
+  }
+
+  ul {
+    list-style: circle;
+    padding: 5px 25px;
+  }
+  @media screen and (min-width: 800px) {
+    .foto {
+      width: calc(50% - 10px);
+    }
+  }
+</style>

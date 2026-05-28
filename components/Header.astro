@@ -1,0 +1,250 @@
+---
+import ThemeIcon from "./ThemeIcon.astro";
+---
+
+<!--=============== HEADER ===============-->
+<header class="header">
+  <div class="header__content">
+    <a href="/#" class="nav__logo">
+      <img class="nav__logo__img" src="/logo_oud.png" > Zorginstelling de Parelhoenderhoeve
+      <!-- <i class="ri-planet-line"></i> Zorginstelling de Parelhoenderhoeve -->
+    </a>
+    <nav class="nav">
+      <div class="nav__data">
+        <ThemeIcon mobile="yes" />
+        <div class="nav__toggle" id="nav-toggle">
+          <i class="ri-menu-line nav__burger"></i>
+          <i class="ri-close-line nav__close"></i>
+        </div>
+      </div>
+      <!-- nav toggle alleen voor mobile, anders display none -->
+
+      <!--=============== NAV MENU ===============-->
+      <div class="nav__menu" id="nav-menu">
+        <ul class="nav__list">
+          <!-- <li class="nav__item">
+            <a href="/#" class="nav__link">Hoofdpagina</a>
+          </li> -->
+
+          <!--=============== DROPDOWN 1 ===============-->
+          <li class="nav__item dropdown">
+            <a class="nav__link dropdownButtonMobile" href="#"
+              >Zorg<i class="ri-arrow-down-s-line dropdown__arrow"></i></a
+            >
+
+            <!-- <div class="nav__link">
+                     Zorg<i class="ri-arrow-down-s-line dropdown__arrow"></i>
+                  </div> -->
+
+            <ul class="dropdown__list">
+              <!--=============== DROPDOWN SUBMENU ===============-->
+              <li class="dropdown__item submenu">
+                <div class="dropdown__link">
+                  <!-- <i class="ri-bar-chart-line"></i>  -->
+                  Aanmeldproces<i class="ri-add-line dropdown__add"></i>
+                </div>
+
+                <ul class="submenu__list">
+                  <li class="submenu__item">
+                    <a href="/zorg/aanmeldproces/voorwie" class="submenu__link">
+                      <i class="ri-user-follow-fill"></i> Voor wie?
+                    </a>
+                  </li>
+
+                  <li class="submenu__item">
+                    <a
+                      href="/zorg/aanmeldproces/uitsluitcriteria"
+                      class="submenu__link"
+                    >
+                      <i class="ri-error-warning-line"></i> Uitsluitcriteria
+                    </a>
+                  </li>
+
+                  <li class="submenu__item">
+                    <a
+                      href="/zorg/aanmeldproces/financiering"
+                      class="submenu__link"
+                    >
+                      <i class="ri-cash-line"></i> Financiering
+                    </a>
+                  </li>
+
+                  <li class="submenu__item">
+                    <a
+                      href="/zorg/aanmeldproces/aanmelden"
+                      class="submenu__link"
+                    >
+                      <i class="ri-user-add-line"></i> Aanmelden
+                    </a>
+                  </li>
+                </ul>
+              </li>
+
+
+              <!--=============== DROPDOWN SUBMENU ===============-->
+              <li class="dropdown__item submenu">
+                <div class="dropdown__link">
+                  <!-- <i class="ri-bar-chart-line"></i>  -->
+                  Wat bieden wij?<i class="ri-add-line dropdown__add"></i>
+                </div>
+
+                <ul class="submenu__list">
+                  <li class="submenu__item">
+                    <a
+                      href="/zorg/watbiedenwij/dagbesteding"
+                      class="submenu__link"
+                    >
+                      <i class="ri-tools-line"></i> Dagbesteding
+                    </a>
+                  </li>
+
+                  <li class="submenu__item">
+                    <a href="/zorg/watbiedenwij/beschermdwonen" class="submenu__link">
+                      <i class="ri-home-line"></i> Beschermd Wonen
+                    </a>
+                  </li>
+
+                  <li class="submenu__item">
+                    <a href="/zorg/watbiedenwij/ambulant" class="submenu__link">
+                      <i class="ri-refund-2-line"></i> Ambulant
+                    </a>
+                  </li>
+                </ul>
+              </li>
+              <li class="dropdown__item">
+                <a href="/zorg/huisregels" class="dropdown__link">
+                 <i class="ri-menu-line"></i> Huisregels
+                </a>
+              </li>
+            </ul>
+          </li>
+
+          <!--=============== DROPDOWN 2 ===============-->
+          <li class="nav_item dropdown">
+            <a class="nav__link dropdownButtonMobile" href="#"
+              >Over ons<i class="ri-arrow-down-s-line dropdown__arrow"></i></a
+            >
+
+            <ul class="dropdown__list">
+              <li>
+                <a href="/overons/historie" class="dropdown__link">
+                   Historie
+                </a>
+              </li>
+              <li>
+                <a href="/overons/nieuwsblog" class="dropdown__link">
+                   Nieuws/blog
+                </a>
+              </li>
+
+              <!--=============== DROPDOWN SUBMENU ===============-->
+              <li class="dropdown__item submenu">
+                <div class="dropdown__link">
+                  <!-- <i class="ri-bar-chart-line"></i>  -->
+                  Organisatie<i class="ri-add-line dropdown__add"></i>
+                </div>
+
+                <ul class="submenu__list">
+                  <li class="submenu__item">
+                    <a href="/overons/organisatie/team" class="submenu__link">
+                      Medewerkers
+                    </a>
+                  </li>
+                  <li class="submenu__item">
+                    <a href="/overons/organisatie/missieenvisie" class="submenu__link">
+                       Missie en visie
+                    </a>
+                  </li>
+
+                  <li class="submenu__item">
+                    <a href="/overons/organisatie/privacyenwetgeving" class="submenu__link">
+                      </i> Privacy en wetgeving
+                    </a>
+                  </li>
+
+                  <li class="submenu__item">
+                    <a href="/overons/organisatie/klachten" class="submenu__link">
+                      <i class="ri-speak-fill"></i> Klachten
+                    </a>
+                  </li>
+                </ul>
+              </li>
+
+              <li class="dropdown__item">
+                <a href="/overons/partners" class="dropdown__link">
+                  Partners
+                </a>
+              </li>
+              <li class="dropdown__item">
+                <a href="/overons/werkenbij" class="dropdown__link">
+                  <i class="ri-message-3-line"></i> werken bij
+                </a>
+              </li>
+            </ul>
+          </li>
+          
+
+          <li class="nav__item">
+            <a
+              href="https://shop.phh-zorg.nl"
+              target="_blank"
+              class="nav__link nav__linka"
+            >
+              <i class="ri-shopping-bag-line"></i> Winkel 
+            </a>
+          </li>
+
+          <li class="nav__item">
+            <a href="/contact" class="nav__link nav__linka">
+              <i class="ri-phone-fill"></i> Contact 
+            </a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+   <div class="nav__data2">
+    <ThemeIcon  mobile="no"/>
+
+   </div>
+      
+    
+    
+  </div>
+</header>
+
+
+
+<script src="../assets/js/main.js"></script>
+
+<script>
+  const headerEl = document.querySelector(".header");
+  const dropdown__linkEl = document.querySelectorAll(".dropdown__link")
+  const submenu__linkEl = document.querySelectorAll(".submenu__link")
+  window.addEventListener("scroll", () => {
+    if (window.scrollY > 50) {
+      headerEl.classList.add("header-opaque");
+      dropdown__linkEl.forEach((element) =>{
+        element.classList.add("dropdown-opaque")
+      })
+      submenu__linkEl.forEach((element) => {
+        element.classList.add("submenu-opaque")
+      })
+    } else if (window.scrollY <= 50) {
+      headerEl.classList.remove('header-opaque');
+      dropdown__linkEl.forEach((element) => {
+        element.classList.remove('dropdown-opaque')
+      })
+      submenu__linkEl.forEach((element) => {
+        element.classList.remove('submenu-opaque')
+      })
+
+    }
+  });
+</script>
+
+<style>
+
+  .nav__logo__img {
+    height: 70px;
+  }
+</style>

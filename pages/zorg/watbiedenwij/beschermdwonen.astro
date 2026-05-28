@@ -1,0 +1,195 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import { SITE_DESCRIPTION, SITE_TITLE } from "@data/consts";
+import HeroImage from "@assets/pictures/parelhoenderhoeve-2.jpg";
+import { Image } from "astro:assets";
+
+import foto1 from "@assets/pictures/gezelschapsruimte.jpg";
+import foto2 from "@assets/pictures/pizzahut.jpg";
+import foto3 from "@assets/pictures/zwembad.jpg";
+---
+
+<BaseLayout
+  pageTitle={SITE_TITLE}
+  pageDescription={SITE_DESCRIPTION}
+  heroImage={HeroImage}
+>
+  <h1>Beschermdwonen 24/7</h1>
+  <h2>woon/zorginstelling de Parelhoenderhoeve</h2>
+
+  <p>
+    De Parelhoenderhoeve biedt beschermd wonen voor mensen met uiteenlopende
+    vormen van zelfstandigheid. De locatie is ongeveer tien minuten fietsen van
+    het dorp en bevindt zich in een rustige landelijke omgeving. Op de locatie zijn verschillende
+    soorten woningen beschikbaar, denk aan:
+    <ul>
+      <li>
+        Appartementen met een eigen voordeur, keuken, woonkamer, slaapkwamer wc
+        en douche
+      </li>
+      <li>Studios met een eigen badkamer en keuken</li>
+      <li>Kamers met een eigen badkamer</li>
+      <li>Kamers met een gedeelde badkamer</li>
+    </ul>
+
+    Een aantal van bovenstaande woningen zitten in het zorggedeelte van de oorspronkelijke
+    boerderij, de overige in nieuwbouw verspreid over het terrein. Verder is er
+    een grote gezamenlijke ruimte waar iedereen gebruik van kan maken, deze
+    ruimte is ingericht als een huiskamer met een grote aanbouwkeuken, zithoek
+    met tv en een grote eettafel. Hier kunnen bewoners samen koken, eten,
+    spelletjes doen of gewoon gezellig samen zijn. Aan deze ruimte grenst een
+    buitenterras waar zeker in de zomer veel gebruik van wordt gemaakt. Zodra
+    het weer het toelaat, zijn de koffiepauzes op dit terras, maar er blijft ook
+    altijd een gedeelte binnen zitten voor de knusheid. Op een andere plek op
+    het terrein is er ook nog een grote kantine met keuken. Hier worden vaak ook
+    dagactiviteiten aangeboden. Omdat deze ruimte lekker ruim is en veel
+    lichtinval heeft, maakt het een geschikte plek om lekker bezig te zijn.
+  </p>
+  <p>
+    Een <b>belangrijk uitgangspunt</b> binnen onze woongroep is dat wij een familiesfeer
+    nastreven waarbij de bewoners en de begeleiding zich op zijn gemak en thuis voelt.
+    Het is van groot belang dat iedereen zich welkom voelt om ook in de gezamenlijke
+    ruimtes zijn of haar vrije tijd te kunnen spenderen. Dankzij de aanwezigheid van
+    dekwame begeleiders kan er te allen tijde adequaat worden ingespeeld op hulpvragen.
+    De meeste bewoners van de Parelhoenderhoeve zijn gebaat bij continue begeleiding,
+    zowel overdag als in de nacht. Om die reden werken wij met slaapdiensten.
+  </p>
+
+  <p>
+    De slaapdienst heeft primair een wakende en toezichthoudende functie en is
+    beschikbaar voor ondersteuning bij incidentele hulpvragen of noodsituaties.
+    Er wordt geen structurele of actieve nachtzorg geboden.
+  </p>
+
+  <!-- duurzaamheid dus groene card? -->
+  <div>
+    <h3>Wist je dat?</h3> 
+    <ul>
+      <li>Het hoofdgebouw al sinds 2008 wordt verwarmd en van warm douchewater wordt voorzien door een aardwarmtepomp</li>
+      <li>Er slechts een beperkt aantal gaspitjes zijn waarvoor gas gebruikt wordt, voor de rest is alles elektrisch</li>
+      <li>Bij de nieuwbouw er helemaal geen gasaansluiting meer is. Hier wordt de verwarming ook door aardwarmte of een airco geregeld</li>
+      <li>Er in totaal 120 zonnepanelen aanwezig zijn</li>
+    </ul>
+  </div>
+
+  <!-- feitjes -->
+
+    <div>
+    <h3>Weetjes</h3> 
+    <ul>
+      <li>Er is een 1000mbs glasvezel aansluiting</li>
+      <li>Tv zenders, deze kunnen wij aanbieden over internet</li>
+      <li>Vanaf de hoofdaansluiting loopt het water door een waterontharder systeem</li>
+      <li>Er zijn twee auto's beschikbaar voor de groep</li>
+    </ul>
+  </div>
+
+  <p>
+    Op de Parelhoenderhoeve zijn verschillende begeleiders met verschillende
+    diploma´s, van MBO, HBO tot Universitair niveau, maar ook met verschillende
+    achtergronden, waardoor er altijd een bekwame begeleider aanwezig is die
+    adequaat kan reageren bij hulpvragen. De meeste van onze bewoners hebben
+    continu de aanwezigheid van een begeleider nodig, ook in de nacht. Vandaar
+    de instellingsvorm 24/7 beschermd wonen.
+  </p>
+  <p>
+    Er zijn een aantal verschillende begeleiders, deze zijn frequent aanwezig
+    waardoor er continuïteit ontstaat. Lotte & Frank zijn woonachtig met hun
+    gezin op het erf in het privé huis aansluitend aan de zorgkant. Doordat we
+    inwonend zijn, en dus bijna altijd aanwezig, is er altijd iemand die van
+    alle interne en externe ontwikkelingen op de hoogte is. Daarnaast is er
+    minimaal 1 externe begeleider in de nacht aanwezig in het zorg gedeelte van
+    de boerderij. Ralph & Agatha wonen in een los staand huis, maar wel op het
+    erf, waardoor ook zij een zekere factor vormen en veelal in de buurt zijn.
+  </p>
+  <p>
+    Doordat de familie op het erf woont is de uitstraling minder klinisch en
+    wordt er een familie-setting gecreëerd. Naast de familie zijn er nog
+    verschillende begeleiders die zorgen dat een veilige woonomgeving geboden
+    kan worden. De begeleiding in de nacht heeft een wakende functie, en is er
+    voor bijzondere hulpvragen in nood. Wij bieden geen actieve nachthulp.
+  </p>
+  <p>
+    Lorem ipsum dolor sit amet consectetur adipisicing elit. A autem expedita
+    accusantium itaque corrupti fuga impedit numquam iure corporis minima iusto
+    voluptas, nesciunt nisi illo, labore sapiente odio consectetur delectus.
+  </p>
+  <p>
+    Lorem ipsum dolor sit, amet consectetur adipisicing elit. Laudantium, ut ex
+    iure corrupti quae neque optio quasi temporibus alias impedit! Aspernatur
+    sed voluptas numquam sit vel reprehenderit quas voluptatem repellat?
+  </p>
+  <p>
+    Tempore sunt ipsa explicabo, qui iste commodi quam assumenda, vitae
+    reprehenderit ex pariatur, reiciendis cupiditate amet autem tempora dicta
+    sint aperiam! Tempore nam beatae consequatur voluptatem debitis praesentium
+    iusto aut.
+  </p>
+  <p>
+    Ex molestiae veritatis deleniti dolorum architecto saepe similique officia
+    aliquam reprehenderit doloribus nobis, voluptates quibusdam totam possimus
+    nesciunt fugit, commodi aperiam consequatur accusamus pariatur cumque? Unde
+    velit provident incidunt natus!
+  </p>
+  <p>
+    Atque facere sapiente dignissimos cumque velit aliquid dolore, accusantium
+    iure corporis corrupti odio unde saepe libero est, quibusdam quos, modi
+    culpa ratione. Facilis molestias consectetur fugit. Soluta quas facere
+    excepturi.
+  </p>
+  <p>
+    Natus possimus fugiat nam delectus similique error assumenda. Fuga ex unde
+    magni et hic omnis, fugiat tempore, nihil sed dolore quasi aliquam
+    dignissimos quis rem voluptatum labore qui dolor itaque?
+  </p>
+  <p>
+    Rem quis quaerat, deleniti commodi ducimus blanditiis vitae reprehenderit
+    dolorum delectus praesentium voluptate necessitatibus. Doloremque eligendi
+    perspiciatis reprehenderit, in, nisi ea quisquam molestiae eius modi libero
+    vitae eos debitis asperiores!
+  </p>
+  <p>
+    Error labore harum exercitationem similique, aliquam sunt cum iusto sint
+    dolorum, molestias repudiandae odio eum voluptatum sed reiciendis enim
+    accusantium fuga adipisci explicabo laudantium, consectetur dolore? Nihil
+    sequi nostrum labore?
+  </p>
+  <div class="container">
+    <Image src={foto1} class="foto" alt="A description of my image." />
+    <Image src={foto2} class="foto" alt="A description of my image." />
+  </div>
+
+  <p>
+    Cupiditate nihil ut ratione. Dolorem perferendis error reprehenderit
+    adipisci illum ratione, facilis explicabo vitae molestias ex soluta odit
+    aliquid nulla voluptates aliquam eaque numquam repellendus consequatur nihil
+    harum sed. Illo?
+  </p>
+  <Image src={foto3} class="foto" alt="A description of my image." />
+</BaseLayout>
+
+<style>
+  .container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+  }
+
+  .foto {
+    flex: none;
+    width: 100%;
+    height: auto;
+  }
+  @media screen and (min-width: 800px) {
+    .foto {
+      width: calc(50% - 10px);
+    }
+  }
+
+  /* h3 {
+        
+        padding-inline: max(1rem, calc((100% - 80ch) / 2));
+        
+    } */
+</style>

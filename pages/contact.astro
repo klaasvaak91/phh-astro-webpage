@@ -1,0 +1,142 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import { SITE_DESCRIPTION, SITE_TITLE } from "@data/consts";
+import { Image } from "astro:assets";
+import { Content as PromoBanner } from "../md/contact.md";
+import Form from "@components/ContactForm.astro";
+import AboutHeroImage from "@assets/pictures/parelhoenderhoeve-2.jpg";
+import ContactImage from "@assets/pictures/LuchtfotoBoerderijSneeuw.jpg";
+// import whatsapp from "@assets/pictures/WhatsAppButtonGreenMedium.svg?url";
+import whatsapp from "@assets/pictures/WhatsAppButtonGreenMedium.svg";
+---
+
+<BaseLayout
+  pageTitle={SITE_TITLE}
+  pageDescription={SITE_DESCRIPTION}
+  heroImage={AboutHeroImage}
+>
+  <h1>Contact</h1>
+  <h2>woon/zorginstelling de Parelhoenderhoeve</h2>
+
+  
+      <p>U kunt ons op de volgende vier manieren bereiken:</p>
+
+      <ol>
+        <li>
+          Telefonisch, via 085 080 52 97
+          <ul>
+            <li>begeleiding is bereikbaar tussen 09.00 en 20.00</li>
+            <li>
+              het kantoor is bereikbaar op werkdagen tussen 0900 -1300. Beste
+              bereikbaarheid is op woensdag- en vrijdagochtend.
+            </li>
+          </ul>
+        </li>
+        <li>
+          Email: <ul>
+            <li>Via het onderstaande contactformulier</li>
+            <li>info@parelhoenderhoeve.nl</li>
+          </ul>
+        </li>
+        <li>
+          Post adres:
+          <ul><li>Parelhoenderhoeve B.V. <br> Schelpenbolweg 7 <br>1774NE Slootdorp</li> </ul>
+        </li>
+        <li>
+          Benader een begeleider via whatsapp, het kantoor is NIET via whatsapp
+          bereikbaar.
+          <a
+            style="display:block"
+            aria-label="Chat on WhatsApp"
+            href="https://wa.me/0031850805297"
+          >
+            <img alt="Chat on WhatsApp" src={whatsapp.src} />
+            <a></a>
+          </a>
+        </li>
+        <p>
+          Indien u graag fysiek langs wilt komen gelieve dit dan eerst
+          telefonisch overleggen.
+        </p>
+      </ol>
+    
+<div class="container">
+    <div class="col">
+            <div class="map-container">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d6749.968917151688!2d5.010972308858347!3d52.864079989108426!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47c8b489a2b34b1d%3A0xc035ffaf5902f4ad!2sParelhoenderhoeve!5e0!3m2!1sen!2snl!4v1768661142639!5m2!1sen!2snl"
+          height="600px"
+          width="100%"
+          style="border:0; z-index: 1;"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+      </div>
+<div class="col">
+  <Form />
+</div>
+
+
+  </div>
+  <Image
+    src={ContactImage}
+    id="contactimage"
+    alt="A description of my image."
+  />
+
+
+
+  
+</BaseLayout>
+
+<style>
+  h1 {
+    margin-bottom: 0.2em;
+  }
+  h2 {
+    margin-bottom: 1em;
+  }
+
+  ul {
+    list-style: circle;
+    padding: 5px 25px;
+  }
+  ol {
+    padding: 5px 0px;
+    padding-left: 20px;
+    /* list-style-position: inside; */
+  }
+
+  .container {
+    display: block;
+    margin-bottom: 5em;
+  }
+
+  @media only screen and (min-width: 1024px) {
+    .container {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 5px;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+  }
+
+  .col {
+    width: 100%;
+  }
+
+  .map-container {
+    /* position: relative; */
+    overflow: hidden;
+    width: 100%;
+    /* height: 450px; */
+    z-index: -1;
+  }
+  #contactimage {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+  }
+</style>

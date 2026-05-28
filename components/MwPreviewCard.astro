@@ -1,0 +1,161 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { render } from "astro:content";
+interface Props {
+  mw: CollectionEntry<"team">;
+  index: number;
+}
+
+const { mw } = Astro.props;
+
+const { Content } = await render(mw);
+---
+
+<a href={`/overons/organisatie/team/${mw.id}`} class="cards__item">
+  <div class="image">
+    <!-- <img src={"https://picsum.photos/200"} alt="" /> -->
+    <img src={mw.data.imgUrl} alt={mw.data.imgAlt} />
+
+    <!-- {mw.data.image.url} -->
+  </div>
+  <div class="voornaam"><h4>{mw.data.voornaam}</h4></div>
+
+  <ul>
+    <li></li>
+    <li>
+      Phh'er sinds: {
+        new Date(mw.data.date).toLocaleDateString("NL", {
+          //day: 'numeric',
+          month: "long",
+          year: "numeric",
+        })
+      }
+    </li>
+    <li>Arbeidsduur: {mw.data.arbeidsvorm}</li>
+    <li>
+      <i style="font-size: 1.3em;" class="ri-school-line"></i>
+      {mw.data.instituut}
+    </li>
+  </ul>
+
+  <ul class="taglist">
+    {mw.data.tags?.map((tag: string) => <li class="taglist__item">{tag}</li>)}
+  </ul>
+
+  <!-- <div class="button1">
+    <span class="">Read post</span>
+    <svg
+      class="w-4 h-4 transform group-hover:translate-x-1 transition-transform duration-300"
+      fill="none"
+      stroke="currentColor"
+      viewBox="0 0 24 24"
+    >
+      <path
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2"
+        d="M9 5l7 7-7 7"></path>
+    </svg>
+  </div> -->
+
+  <div class="buttons">
+  
+  </div>
+</a>
+
+<style>
+  .button1 {
+    opacity: 0;
+  }
+
+  .cards__item:hover {
+    transform: scale(1.05);
+    transition-delay: 0.2s;
+    transition-duration: 400ms;
+  }
+
+  .cards__item {
+    /* width: calc(33% - 10px); */
+    font-size: 0.9em;
+    background: var(--mwpreviewcard-bg-color);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 10px 15px;
+    border-radius: 20px;
+    box-shadow: 3.4px 6.9px 6.9px hsl(0deg 0% 0% / 0.39);
+      color: inherit; /* blue colors for links too */
+  text-decoration: inherit; /* no underline */
+  }
+
+  .cards__item .voornaam {
+    align-self: center;
+  }
+
+  .cards__item > *:first-child {
+    align-self: center;
+  }
+
+  .cards__item .image {
+    margin: 10px 0;
+    height: 175px;
+    width: 175px;
+    padding: 3px;
+    border-radius: 50%;
+  }
+  .cards__item .image img {
+    height: 100%;
+    width: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #02edfa;
+  }
+
+  .cards__item p {
+    text-align: justify;
+    margin-top: 8px;
+  }
+
+  .cards__item .buttons {
+    margin-top: auto;
+    margin-bottom: 5px;
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .cards__item .buttons a {
+    background: #be9955;
+    width: 100%;
+    padding: 9px 9px;
+    outline: none;
+    border: 2px solid #fff;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+
+    .cards__item .buttons a button{
+    outline: none;
+  }
+
+  .taglist {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 10px;
+    padding-top: 25px;
+    padding-bottom: 7px;
+  }
+
+  .taglist > li {
+    background-color: var(--taglist-bg-color);
+    font-size: small;
+    border: none;
+    text-transform: uppercase;
+    padding: 8px 12px;
+    border-radius: 15px;
+    text-align: center;
+  }
+</style>

@@ -1,0 +1,36 @@
+---
+import { getCollection, type CollectionEntry, render } from "astro:content";
+import HeroImage from "@assets/pictures/parelhoenderhoeve-2.jpg";
+
+interface Props {
+  entry: CollectionEntry<"team">;
+}
+
+import BaseLayout from "@layouts/BaseLayout.astro";
+import MwLayout from "@layouts/MwLayout.astro";
+
+export async function getStaticPaths() {
+  const allMws = await getCollection("team");
+  return allMws.map((mw) => ({
+    params: { slug: mw.id },
+    props: { entry: mw },
+  }));
+}
+const { slug } = Astro.params; //waar slug eigenlijk voor nodig? Je kan toch gewoon entry gebruike
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+
+<BaseLayout pageTitle={slug} pageDescription={"jo"} heroImage={HeroImage}>
+    <h1>Medewerkers</h1>
+  
+  <MwLayout
+    frontmatter={{
+      ...entry,
+      url: `/overons/organisatie/team/${entry.id}`,
+      voornaam: entry.data.voornaam
+    }}
+  >
+    <Content />
+  </MwLayout>
+</BaseLayout>

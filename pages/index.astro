@@ -1,0 +1,173 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import { SITE_DESCRIPTION, SITE_TITLE } from "@data/consts";
+
+import Card from "@components/Card.astro";
+import HeroImage from "@assets/pictures/parelhoenderhoeve-2.jpg";
+import BeschermdwonenCard from "@assets/pictures/beschermdwonenCard.png";
+import DagbestedingCard from "@assets/pictures/dagbestedingCard.png";
+import WinkelCard from "@assets/pictures/marktkraamResult.png";
+import { Image } from "astro:assets";
+import HoofdpaginaFoto from "@assets/pictures/beschermd-wonen.jpg";
+
+---
+
+<!-- heroImage={HeroImage}  -->
+<BaseLayout
+  pageTitle={SITE_TITLE}
+  pageDescription={SITE_DESCRIPTION}
+  heroImage={HeroImage}
+>
+
+<!-- <Image src={OpritFoto} id="foto1" alt="A description of my image." /> -->
+  <h1>Welkom bij de Parelhoenderhoeve!</h1>
+  <h2>Kleinschalig woonzorg initiatief in de kop van Noord-Holland</h2>
+  <!-- <h3>Introductie</h3> -->
+  <p>
+    De Parelhoenderhoeve is een kleinschalige woon/zorginstelling in de
+    Wieringermeer. Het familiebedrijf is in 2007 opgericht. In de tussentijd is het uitgegroeid tot een wooncollectief met
+    sterke familiewaarden; de meeste bewoners genieten een langdurig verblijf en
+    er wordt gewerkt met een hecht team van collega's. De oprichters en familie
+    zijn nog direct betrokken bij de Parelhoenderhoeve, zowel bij de primaire
+    processen als meer op de achtergrond.
+  </p>
+  <h2 class="wbw">Wij bieden het volgende aan:</h2>
+  <!-- <p>
+    Wij bieden beschermd wonen, waarbij 24 uur per dag zorgbegeleiding aanwezig
+    is. 's-Nachts is dit in de vorm van een slaapdienst. De woonboerderij
+    bevindt zich vlak buiten Wieringerwerf op een landelijke plek, zodat de druk
+    van de maatschappij op afstand is. Ook is het mogelijk om alleen
+    dagbesteding te volgen.
+  </p>
+  <p>
+    Elke dag hebben wij gezamenlijke en persoonlijke activiteiten op het
+    programma staan. Afhankelijk van het weer en waar op dat moment behoefte aan
+    is: zoals bos/strandwandelingen, fietsen, boodschappen doen, fitness bij de
+    sportschool, zwemmen, werken in de moestuin en creatieve werkzaamheden. Er
+    is een gevarieerd aanbod in het programma met de doelstelling dat er zorg op
+    maat wordt geboden.
+  </p> -->
+
+  <div class="cards">
+    <Card img={BeschermdwonenCard} titel={"Beschermd wonen"} id={"beschermdwonen"} link={`/zorg/watbiedenwij/beschermdwonen`} >
+      Wij bieden beschermd wonen, waarbij 24 uur per dag zorgbegeleiding
+      aanwezig is. 's-Nachts is dit in de vorm van een slaapdienst. De
+      woonboerderij bevindt zich vlak buiten Wieringerwerf op een landelijke
+      plek, zodat de druk van de maatschappij op afstand is.
+    </Card>
+
+    <Card img={DagbestedingCard} titel={"Dagactiviteiten"} id={"dagbesteding"} link={`/zorg/watbiedenwij/dagbesteding`}>
+      Elke dag hebben wij gezamenlijke en persoonlijke activiteiten op het
+      programma staan. Afhankelijk van het weer en waar op dat moment behoefte
+      aan is: zoals bos/strandwandelingen, fietsen, boodschappen doen, fitness
+      bij de sportschool, zwemmen, werken in de moestuin en creatieve
+      werkzaamheden. Er is een gevarieerd aanbod in het programma met de
+      doelstelling dat er zorg op maat wordt geboden.
+    </Card>
+
+    <Card img={WinkelCard} titel={"Winkel"} id={"winkel"} link={`https://shop.phh-zorg.nl`} target="ext">
+      Een gedeelte van de producten die bewoners op de boerderij maken, verkopen
+    wij op marktjes. Vanaf 2026 willen wij ook de mogelijkheid gaan aanbieden
+    dat mensen producten online kunnen kopen of op aanvraag kunnen laten maken.
+    </Card>
+  </div>
+
+
+  <!-- <p>
+    Een gedeelte van de producten die bewoners op de boerderij maken, verkopen
+    wij op marktjes. Vanaf 2026 willen wij ook de mogelijkheid gaan aanbieden
+    dat mensen producten online kunnen kopen of op aanvraag kunnen laten maken.
+  </p> -->
+
+  <h3>Krachten</h3>
+  <p>
+    Centraal staan: kwaliteit in continue zorg, een duidelijke structuur, vaste
+    begeleiders -waarmee wij op de boerderij samen met de bewoners echt een
+    familiesfeer proberen na te streven- en gevarieerde dagbesteding o.a. op en
+    rond het erf. Met intensieve begeleiding en bieden van verschillende
+    activiteiten. Daarnaast hebben wij goed contact met belangrijke
+    ketenpartners uit de regio, i.e. de GGZ, apotheekhoudende huisarts en AVG
+    artsen.
+  </p>
+
+  <p>
+    De Parelhoenderhoeve doet bewust niet aan continu productie, omdat de
+    kwaliteit van de zorg voor onze doelgroep daardoor in het gedrang zou komen.
+    De boerderij is een omgeving van rust en regelmaat.
+  </p>
+
+  <!-- <h3>Wat zeggen onze bewoners en medewerkers?</h3>
+  <p>
+    In de laatste jaren scoren wij steeds goed op onze bewoners
+    tevredenheidsonderzoeken, hetzelfde geldt voor de medewerkers
+    tevredenheidsonderzoeken. U kunt de analyses hiervan vinden bij het kopje
+    Documenten onderaan deze pagina.
+  </p> -->
+
+  <h3>Verder op deze website:</h3>
+
+  <p>
+    Indien u meer over ons wilt weten, dan kunt u onder het navigatie item
+    <strong>Over ons</strong> meer informatie vinden
+  </p>
+
+  <p>Daarnaast kunt op deze site vinden hoe de aanmelding in zijn werk gaat, zoals voor
+  <a href="/zorg/aanmeldproces/voorwie">wie</a> de Parelhoenderhoeve geschikt is, welke <a href="/zorg/aanmeldproces/uitsluitcriteria">uitsluitingscriteria</a> er worden gehanteerd
+  en welke <a href="/zorg/huisregels">leefregels</a> er zijn opgesteld. Mocht u er om één of andere reden niet helemaal
+  uitkomen, dan verwijzen wij u graag door naar onze <a href="/contact">contactpagina</a>.
+  </p>
+
+  <Image
+    src={HoofdpaginaFoto}
+    id="hoofdpaginafoto"
+    alt="A description of my image."
+  />
+</BaseLayout>
+
+<style>
+  h1 {
+    margin-bottom: 0.2em;
+  }
+  h2 {
+    margin-bottom: 1em;
+  }
+
+    #foto1 {
+    display: block;
+    width: 60%;
+    margin: auto;
+    margin-top: 2em;
+    margin-bottom: 2em;
+    height: auto;
+    border-radius: 10px;
+  }
+
+  .wbw {
+    margin-top: 2em;
+    text-align: center;
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    margin-top: 10px;
+    margin-bottom: 1.5em;
+    gap: 13px;
+  }
+
+  ul {
+    list-style: circle;
+    padding: 5px 25px;
+  }
+  ol {
+    padding: 5px 40px;
+    /* list-style-position: inside; */
+  }
+
+  #hoofdpaginafoto {
+    width: 100%;
+    height: auto;
+    margin-top: 1em;
+    border-radius: 10px;
+  }
+</style>

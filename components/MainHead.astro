@@ -1,0 +1,20 @@
+---
+import { baseData } from "../data/siteData";
+import { ClientRouter } from "astro:transitions";
+
+const { pageTitle= baseData.title, siteDescription = baseData.description } =
+  Astro.props;
+---
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width" />
+  <!--=============== REMIXICONS ===============-->
+      <link href="https://cdn.jsdelivr.net/npm/remixicon@3.2.0/fonts/remixicon.css" rel="stylesheet">
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta name="generator" content={Astro.generator} />
+  <title>{pageTitle}</title>
+  <meta name="description" content={siteDescription} />
+<!-- <ClientRouter/> -->
+</head>

@@ -1,0 +1,35 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"a"> {}
+const { ...props } = Astro.props;
+---
+
+<a class:list={["button", Astro.props.class]} download {...props}>
+  <slot /> <i class="ri-file-download-line"></i>
+</a>
+
+<style>
+  .button {
+    display: inline-block;
+    border: 2px solid var(--text-color);
+    background-color: var(--body-bg-color);
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 10px;
+    transition: all 0.3;
+    margin-left: 20px;
+  }
+
+  .button:hover {
+    transform: scale(1.1);
+  }
+
+  .red {
+    color: var(--text-color);
+  }
+
+  .blue {
+    color: blue;
+  }
+</style>

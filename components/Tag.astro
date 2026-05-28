@@ -1,0 +1,54 @@
+---
+interface Props {
+  tag: string;
+  number: number;
+  isActive: boolean;
+  extraClass?: string;
+}
+const { tag, number, isActive } = Astro.props;
+---
+
+<a class="tag"
+  
+  href={isActive ? '/overons/organisatie/team' : `/overons/organisatie/team/tags/${tag}`}
+  style={isActive ? `background: red;` : ''}
+>
+  {
+    isActive ? (
+      <svg
+        class="svg"
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke-width={1.5}
+        stroke="currentColor"
+        class="w-3 h-3 mr-2"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M6 18L18 6M6 6l12 12"
+        />
+      </svg>
+    ) : null
+  }{' '}
+  {tag} ({number})
+</a>
+
+<style>
+    .svg {
+      width: 20px; 
+      height: 20px; 
+      margin-right: 8px;
+    }
+    .tag {
+        display: flex;
+        border: solid 3px;
+        border-color: var(--text-color);
+        color: var(--text-color);
+        padding: 5px 10px;
+        border-radius: 10px;
+        font-size: medium;
+      
+    }
+</style>

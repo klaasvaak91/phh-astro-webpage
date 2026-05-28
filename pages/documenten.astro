@@ -1,0 +1,103 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import { SITE_DESCRIPTION, SITE_TITLE } from "@data/consts";
+import HeroImage from "@assets/pictures/parelhoenderhoeve-2.jpg";
+import Button from "@components/Button.astro";
+import aanmeldform from "@assets/files/aanmeldformulier.pdf?url";
+import klachtenregelingphh from "@assets/files/klachtenregelingPhh2022.docx?url";
+import flyerQuasir from "@assets/files/Zorggeschil-flyer-CLIENT.pdf?url";
+---
+
+<BaseLayout
+  pageTitle={SITE_TITLE}
+  pageDescription={SITE_DESCRIPTION}
+  heroImage={HeroImage}
+>
+  <h1>Documenten</h1>
+  <h2>Woon/zorginstelling de Parelhoenderhoeve</h2>
+
+  <p>
+    Hieronder een samengevoegde lijst van alle documenten of bijlages die op de website van de
+    Parelhoenderhoeve te vinden zijn:
+  </p>
+  <ul class="downloadlijst">
+    <li>
+      <span>Download hier het aanmeldformulier</span>
+      <Button href={aanmeldform} class="red">Aanmeldformulier</Button>
+    </li>
+
+    <li>
+      <span
+        >Download hier de meest actuele klachtenregeling van de
+        Parelhoenderhoeve </span
+      >
+      <Button href={klachtenregelingphh} class="red">Klachtenregeling</Button>
+    </li>
+
+    <li>
+      <span
+        >Download hier een flyer van Quasir</span
+      >
+      <Button href={flyerQuasir} class="red">Zorggeschil flyer Quasir</Button>
+    </li>
+    <li>
+      <span>Download hier het privacy reglement (werktnogniet)</span>
+      <Button href={flyerQuasir} class="red">Privacy reglement</Button>
+    </li>
+        <li>
+      <span>Download hier de Algemene voorwaarden (werktnogniet)</span>
+      <Button href={flyerQuasir} class="red">Algemene voorwaarden</Button>
+    </li>
+  </ul>
+</BaseLayout>
+
+<style>
+  h1 {
+    margin-bottom: 0.2em;
+  }
+  h2 {
+    margin-bottom: 1em;
+  }
+  h3 {
+    padding-top: 1em;
+  }
+
+  ul {
+    list-style: circle;
+    padding: 5px 25px;
+  }
+
+  .downloadlijst,
+  .downloadlijst > li {
+    /* list-style-type: none;
+  list-style-position:inside; */
+    margin: 0;
+    padding: 0;
+  }
+
+  .downloadlijst {
+    display: flex;
+    flex-direction: column;
+    column-gap: 20px;
+  }
+  .downloadlijst > li {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8px 0 3px 0;
+    border-bottom: 2px dotted;
+  }
+
+  ol {
+    padding: 5px 40px;
+    /* list-style-position: inside; */
+  }
+
+  #hoofdpaginafoto {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+  }
+</style>

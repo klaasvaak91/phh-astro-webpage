@@ -1,0 +1,167 @@
+---
+import { Image } from "astro:assets";
+const { img, titel, id } = Astro.props;
+---
+
+<!-- <a href={`/zorg/watbiedenwij/${id}`} class="card"> -->
+<div class="card">
+  <div class="card__inner">
+    <div class="card__front">
+      <!-- <img src={"https://picsum.photos/200"} alt="" /> -->
+      <Image class="image" src={img} alt="" />
+
+      <!-- <h3 class="card__titel">{titel}</h3> -->
+      <div class="buttons">
+        <button class="btn1">z.o.z. <i class="ri-arrow-left-right-fill"></i></button>
+      </div>
+    </div>
+    <div class="card__back">
+      <div class="content"><slot /></div>
+
+      <div class="buttons">
+        <button class="btn2">terug</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .button1 {
+    opacity: 0;
+  }
+
+  .card {
+    /* width: calc(33% - 10px); */
+    font-size: 0.9em;
+    /* background-color: transparent; */
+    perspective: 1000px;
+  }
+
+  .card__inner {
+    position: relative;
+    width: 100%;
+    min-height: 330px;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+  }
+
+  .card.flip .card__inner {
+    transform: rotateY(180deg);
+  }
+
+  /* Position the front and back side */
+  .card__front,
+  .card__back {
+    background: var(--mwpreviewcard-bg-color);
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 5px;
+    box-shadow: 3.4px 6.9px 6.9px hsl(0deg 0% 0% / 0.39);
+    width: 100%;
+    height: 100%;
+    -webkit-backface-visibility: hidden; /* Safari */
+    backface-visibility: hidden;
+  }
+
+  .card__front {
+    /* background: var(--mwpreviewcard-bg-color); */
+
+    /* padding: 10px 15px; */
+
+    /* background-color: var(--mwpreviewcard-bg-color); */
+  }
+
+  .card__back {
+
+    /* padding: 10px 15px; */
+    overflow: auto;
+    color: inherit; /* blue colors for links too */
+    text-decoration: inherit; /* no underline */
+    overflow-x: hidden; 
+    transform: rotateY(180deg);
+  }
+
+  
+
+  .card__titel {
+    margin-top: 10px;
+    margin-bottom: 10px;
+    font-size: 1.2em;
+    font-weight: bold;
+  }
+
+  .card .content {
+    /* align-self: center; */
+    width: 100%;
+    padding: 5px 20px 0px 5px;
+  }
+
+  .card > *:first-child {
+    align-self: center;
+  }
+
+  .card .image {
+    margin: auto auto;
+    height: auto;
+    width: 100%;
+    padding: 2px;
+  }
+  .card .image img {
+    height: auto;
+    width: 100%;
+
+    object-fit: cover;
+  }
+
+  .card p {
+    text-align: justify;
+    margin-top: 8px;
+  }
+
+  .card .buttons {
+    margin-top: auto;
+    margin-bottom: 5px;
+    width: 80%;
+  }
+
+  .buttons button {
+    background-color: var(--button-bg-color);
+    color: var(--text-color);
+    border: none;
+    text-decoration: none;
+    padding: 5px 2px;
+    border-radius: 20px;
+    cursor: pointer;
+    /* margin-top 20px; */
+    width: 100%;
+    font-size: 1.2em;
+    font-weight: 500;
+    transition: 0.2s ease;
+  }
+
+  .buttons button:hover {
+    transform: scale(1.05);
+  }
+
+
+</style>
+
+<script>
+  document.querySelectorAll(".buttons").forEach((button) => {
+    button.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const card = button.closest(".card");
+      card.classList.toggle("flip");
+    });
+  });
+  window.addEventListener("click", (e) => {
+    if (!(e.target as Element).closest(".card")) {
+      document.querySelectorAll(".card").forEach((card) => {
+        card.classList.remove("flip");
+      });
+    }
+  });
+</script>

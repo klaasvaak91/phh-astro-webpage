@@ -1,0 +1,121 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import { SITE_DESCRIPTION, SITE_TITLE } from "@data/consts";
+import HeroImage from "@assets/pictures/parelhoenderhoeve-2.jpg";
+import Card from "@components/CardDraai.astro";
+import { Image } from "astro:assets";
+import OudersFoto from "@assets/pictures/grondleggers.jpg";
+import GgznhnCard from "@assets/pictures/ggznhn.gif";
+import PraktijkmmeerCard from "@assets/pictures/praktijklogoAangepast.png";
+import GHCard from "@assets/pictures/groethavenlogo.png";
+import KZCard from "@assets/pictures/kzlogo.png";
+import GemeenteCard from "@assets/pictures/gemeenteDenHelderLogo.png";
+import VgzCard from "@assets/pictures/vgzlogo.png";
+---
+
+<BaseLayout
+  pageTitle={SITE_TITLE}
+  pageDescription={SITE_DESCRIPTION}
+  heroImage={HeroImage}
+>
+  <h1>Samenwerken</h1>
+  <h2>Woon/zorginstelling de Parelhoenderhoeve</h2>
+
+  <p>
+    De Parelhoenderhoeve werkt samen met verschillende organisaties in de buurt
+    om de beste zorg en levenskwaliteit voor onze bewoners te bieden.
+  </p>
+
+  <div class="cards">
+    <Card img={GgznhnCard} titel={"Ggz NhN"} id={"beschermdwonen"}>
+      Veel bewoners van de Parelhoenderhoeve met een ggz indicatie ontvangen
+      behandeling door Ggz Nhn in Schagen. Vaak is dit op gebied van medicatie
+      maar het kan ook een therapie zijn. De samenwerking is goed en er is
+      regelmatig contact tussen de Parelhoenderhoeve en Ggz NhN over de
+      bewoners.
+    </Card>
+
+    <Card
+      img={PraktijkmmeerCard}
+      titel={"Huisartenpraktijk Middenmeer"}
+      id={"dagbesteding"}
+    >
+      Alle bewoners van de Parelhoenderhoeve zijn ingeschreven bij de
+      apotheekhoudende huisartsenpraktijk in Middenmeer. De samenwerking is goed
+      en er is regelmatig contact tussen de Parelhoenderhoeve en de
+      huisartsenpraktijk over de bewoners.
+    </Card>
+
+    <Card img={GHCard} titel={"Groethaven"} id={"Groethaven"}>
+      Door de familiebanden zijn de lijntjes kort, en wordt waar mogelijk
+      samengewerkt, maar Statutair gezien zijn de Groethaven en de
+      Parelhoenderhoeve volledig separaat opererende zorginstellingen met ook
+      verschillende eigenaars. Indien er voor een aanmelding bij de
+      Parelhoenderhoeve geen plek is dan kan het zijn dat u wordt doorverwezen
+      naar de Groethaven. Dit gebeurd dan wel altijd op uw eigen initiatief.
+    </Card>
+    <Card img={KZCard} titel={"Kaapzuyd"} id={"winkel"}>
+      Door de familiebanden zijn de lijntjes kort, en wordt waar mogelijk
+      samengewerkt, maar Statutair gezien zijn Kaapzuyd en de
+      Parelhoenderhoeve volledig separaat opererende zorginstellingen met ook
+      verschillende eigenaars. Indien er voor een aanmelding bij de
+      Parelhoenderhoeve geen plek is dan kan het zijn dat u wordt doorverwezen
+      naar Kaapzuyd. Dit gebeurd dan wel altijd op uw eigen initiatief.
+    </Card>
+    <Card img={GemeenteCard} titel={"Gemeente Denhelder"} id={"winkel"}>
+      De Parelhoenderhoeve heeft een samenwerkings- overeenkomst met de gemeente
+      voor het leveren van Wmo zorg binnen de gemeentes: Den Helder, Hollands
+      Kroon, Schagen en Texel.
+    </Card>
+    <Card img={VgzCard} titel={"Vgz Zorgkantoren"} id={"winkel"}>
+      De Parelhoenderhoeve heeft een overeenkomst met Vgz Zorgkantoren voor het leveren van Wlz zorg. Deze overeenkomst is van belang voor mensen die een Wlz indicatie hebben en bij ons willen komen wonen.
+    </Card>
+  </div>
+
+  <style>
+    h1 {
+      margin-bottom: 0.2em;
+    }
+    h2 {
+      margin-bottom: 1em;
+    }
+
+    ul {
+      list-style: circle;
+      padding: 5px 25px;
+    }
+    ol {
+      padding: 5px 40px;
+      /* list-style-position: inside; */
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      margin-top: 10px;
+      margin-bottom: 1.5em;
+      gap: 20px;
+    }
+
+    #foto1 {
+      display: block;
+      width: 80%;
+      margin: auto;
+      margin-top: 5em;
+      margin-bottom: 2em;
+      height: auto;
+      border-radius: 10px;
+    }
+
+    .foto {
+      flex: none;
+      width: 100%;
+      height: auto;
+    }
+    @media screen and (min-width: 800px) {
+      .foto {
+        width: calc(50% - 10px);
+      }
+    }
+  </style>
+</BaseLayout>

@@ -1,0 +1,145 @@
+---
+import Tag from "@components/Tag.astro";
+interface Props {
+  tags: { [key: string]: number };
+  slug?: string;
+}
+const { tags, slug } = Astro.props;
+const sortedTags = Object.entries(tags).sort(([, a], [, b]) => b - a);
+---
+
+<div class="TagButtonList" data-pagefind-ignore="all">
+  {
+    sortedTags
+      .slice(0, 10)
+      .map(([tag, number]) => (
+        <Tag tag={tag} number={number} isActive={tag === slug} />
+      ))
+  }
+  {
+    sortedTags.length > 10 ? (
+      
+        <div
+          id="tags-more-wrapper"
+          class="TagButtonList__sublist hidden"
+          aria-hidden="true"
+        >
+          {sortedTags.slice(10).map(([tag, number]) => (
+            <span class="tag-stagger">
+              <Tag tag={tag} number={number} isActive={tag === slug} />
+            </span>
+          ))}
+        </div>
+        <button
+          id="load-more-tags"
+          class=""
+          aria-expanded="false"
+          aria-controls="tags-more-wrapper"
+        >
+          + Meer labels
+        </button>
+      
+    ) : null
+  }
+</div>
+
+<style>
+  .TagButtonList {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .tag-stagger {
+    opacity: 0;
+  }
+  .TagButtonList__sublist {
+    display: none;
+  }
+
+  .invisible { 
+    opacity: 0;
+  }
+
+  button {
+    background: none;
+    border: solid 5px var(--text-color);
+    color: var(--text-color);
+    padding: 5px 10px;
+    border-radius: 3px;
+    font-size: medium;
+    cursor: pointer;
+  }
+  /* bovenstaande wordt goegekend aan de knop zolang labels laden */
+
+</style>
+
+<script>
+  const wrapper = document.getElementById('tags-more-wrapper');
+  const button = document.getElementById('load-more-tags');
+
+  const STAGGER_MS = 50;
+  const FADE_MS = 200;
+
+  if (wrapper && button) {
+    button.addEventListener('click', async () => {
+      const isExpanded = !wrapper.classList.contains('hidden');
+      const tags = Array.from(wrapper.querySelectorAll<HTMLElement>('.tag-stagger'));
+      const count = tags.length;
+
+      // Hide button until animation finishes
+      button.classList.add('invisible', 'pointer-events-none');
+
+      if (isExpanded) {
+        // Collapse: WAAPI fade out each tag in reverse order, then hide wrapper
+        const fadeOut: Keyframe[] = [{ opacity: 1 }, { opacity: 0 }];
+        const options: KeyframeAnimationOptions = {
+          duration: FADE_MS,
+          fill: 'forwards',
+          easing: 'ease',
+        };
+
+        const animations = tags.map((el, i) =>
+          el.animate(fadeOut, {
+            ...options,
+            delay: (count - 1 - i) * STAGGER_MS,
+          })
+        );
+
+        if (animations[0]) await animations[0].finished;
+
+        wrapper.classList.add('hidden');
+        wrapper.style.display = '';
+        wrapper.setAttribute('aria-hidden', 'true');
+        tags.forEach((el) => {
+          el.getAnimations().forEach((a) => a.cancel());
+          el.style.opacity = '0';
+        });
+        button.innerText = '+ meer Labels';
+        button.setAttribute('aria-expanded', 'false');
+      } else {
+        // Expand: show wrapper, WAAPI fade in each tag with stagger
+        wrapper.classList.remove('hidden');
+        wrapper.style.display = 'contents';
+        wrapper.setAttribute('aria-hidden', 'false');
+
+        const fadeIn: Keyframe[] = [{ opacity: 0 }, { opacity: 1 }];
+        const animations = tags.map((el, i) =>
+          el.animate(fadeIn, {
+            duration: FADE_MS,
+            delay: i * STAGGER_MS,
+            fill: 'forwards',
+            easing: 'ease',
+          })
+        );
+
+        const lastAnim = animations[animations.length - 1];
+        if (lastAnim) await lastAnim.finished;
+
+        button.innerText = '- minder labels';
+        button.setAttribute('aria-expanded', 'true');
+      }
+
+      button.classList.remove('invisible', 'pointer-events-none');
+    });
+  }
+</script>

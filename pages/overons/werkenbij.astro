@@ -1,0 +1,72 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import { SITE_DESCRIPTION, SITE_TITLE } from "@data/consts";
+import HeroImage from "@assets/pictures/parelhoenderhoeve-2.jpg";
+import { Image } from "astro:assets";
+import OudersFoto from "@assets/pictures/grondleggers.jpg";
+import begin1 from "@assets/pictures/agathatuin.jpg";
+import begin2 from "@assets/pictures/grootemanboerderij.jpg";
+import kapschuur1 from "@assets/pictures/kapschuurbouw1.jpg";
+import kapschuur2 from "@assets/pictures/kapschuurbouw2.jpg";
+---
+
+<BaseLayout
+  pageTitle={SITE_TITLE}
+  pageDescription={SITE_DESCRIPTION}
+  heroImage={HeroImage}
+>
+  <h1>Werken bij</h1>
+  <h2>Woon/zorginstelling de Parelhoenderhoeve</h2>
+
+  
+
+  <h3>Onder constructie! Bij vragen over een sollicitatie, neem contact op. Gaarne aan voorhand altijd een ingevulde sollicitatieformulier opsturen.</h3>
+
+
+</BaseLayout>
+
+<style>
+  h1 {
+    margin-bottom: 0.2em;
+  }
+  h2 {
+    margin-bottom: 1em;
+  }
+
+  ul {
+    list-style: circle;
+    padding: 5px 25px;
+  }
+  ol {
+    padding: 5px 40px;
+    /* list-style-position: inside; */
+  }
+
+  #foto1 {
+    display: block;
+    width: 80%;
+    margin: auto;
+    margin-top: 5em;
+    margin-bottom: 2em;
+    height: auto;
+    border-radius: 10px;
+  }
+
+  .container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+  }
+
+  .foto {
+    flex: none;
+    width: 100%;
+    height: auto;
+  }
+  @media screen and (min-width: 800px) {
+    .foto {
+      width: calc(50% - 10px);
+    }
+  }
+</style>

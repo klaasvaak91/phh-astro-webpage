@@ -1,0 +1,121 @@
+---
+import { Image } from "astro:assets";
+const { img, titel, id, link, target="int" } = Astro.props;
+---
+
+<!-- <a href={`/zorg/watbiedenwij/${id}`} class="card">
+  <div class="image">
+
+    <Image src={img} alt="" />
+
+
+  </div>
+  <h3 class="card__titel">{titel}</h3>
+  <div class="content"><slot /></div>
+
+  <div class="buttons"></div>
+</a> -->
+
+<div  class="card">
+  <div class="image">
+
+    <Image src={img} alt="" />
+
+
+  </div>
+  <h3 class="card__titel">{titel}</h3>
+  <div class="content"><slot /></div>
+
+  <div class="buttons">
+    <a href={link} target={target === "ext" ? "_blank" : "_self"}>
+      <button class="btn1">{titel} {target === "ext" ? <i class="ri-external-link-line"></i> : <i class="ri-arrow-right-up-line"></i>}  </button>
+    </a>
+  </div>
+</div>
+
+<style>
+  .button1 {
+    opacity: 0;
+  }
+
+  /* .card:hover {
+    transform: scale(1.05);
+    transition-delay: 0.2s;
+    transition-duration: 400ms;
+  } */
+
+  .card {
+    /* width: calc(33% - 10px); */
+    font-size: 0.9em;
+    background: var(--mwpreviewcard-bg-color);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    /* padding: 10px 15px; */
+    border-radius: 5px;
+    box-shadow: 3.4px 6.9px 6.9px hsl(0deg 0% 0% / 0.39);
+    color: inherit; /* blue colors for links too */
+    text-decoration: inherit; /* no underline */
+  }
+
+  .card__titel {
+    margin-top: 10px;
+    margin-bottom: 10px;
+    font-size: 1.2em;
+    font-weight: bold;
+  }
+
+  .card .content {
+    align-self: center;
+    padding: 10px;
+    padding-bottom: 15px;
+  }
+
+  .card > *:first-child {
+    align-self: center;
+  }
+
+  .card .image {
+    margin: 0 0;
+    height: 240px;
+    width: 100%;
+    padding: 2px;
+  }
+  .card .image img {
+    height: 100%;
+    width: 100%;
+
+    object-fit: cover;
+  }
+
+
+
+  .card .buttons {
+    margin-top: auto;
+    margin-bottom: 5px;
+    /* display: flex;
+    justify-content: space-between; */
+    width: 90%;
+  }
+
+    .buttons button {
+    background-color: var(--button-bg-color);
+    color: var(--text-color);
+    border: none;
+    text-decoration: none;
+    padding: 5px 2px;
+    border-radius: 20px;
+    cursor: pointer;
+    /* margin-top 20px; */
+    width: 100%;
+    font-size: 1.2em;
+    font-weight: 500;
+    transition: 0.2s ease;
+  }
+
+    .buttons button:hover {
+    transform: scale(1.05);
+  }
+
+</style>

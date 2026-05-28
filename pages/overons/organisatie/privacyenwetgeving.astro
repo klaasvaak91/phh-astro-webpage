@@ -1,0 +1,100 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import { SITE_DESCRIPTION, SITE_TITLE } from "@data/consts";
+import HeroImage from "@assets/pictures/parelhoenderhoeve-2.jpg";
+import Button from "@components/Button.astro";
+import klachtenregelingphh from "@assets/files/klachtenregelingPhh2022.docx?url";
+import flyerQuasir from "@assets/files/Zorggeschil-flyer-CLIENT.pdf?url";
+---
+
+<BaseLayout
+  pageTitle={SITE_TITLE}
+  pageDescription={SITE_DESCRIPTION}
+  heroImage={HeroImage}
+>
+  <h1>Privacy en wetgeving</h1>
+  <h2>Woon/zorginstelling de Parelhoenderhoeve</h2>
+  <p>
+    We doen bij de Parelhoenderhoeve onze uiterste best om u zo goed mogelijk
+    van dienst te zijn. Het verlenen van zorg is echter mensenwerk, en dit
+    betekent dat onze zorgverlening niet altijd foutloos verloopt, of niet
+    volgens uw verwachtingen plaatsheeft. Mocht u om welke reden dan ook niet
+    tevreden zijn met de zorgverlening van de Parelhoenderhoeve, dan kunt u een
+    beroep doen op onze klachtenprocedure. In het onderstaande reglement geven
+    wij aan wat door ons onder een klacht verstaan wordt en wat u kunt doen in
+    het geval u een klacht heeft.
+  </p>
+
+  <p>Documenten:</p>
+  <ul class="downloadlijst">
+    <li>
+      <span>Download hier de privacy verklaring van de Parelhoenderhoeve</span>
+       <Button href={klachtenregelingphh} class="red">privacy</Button>
+    </li>
+        <li>
+      <span>Download hier de meest actuele klachtenregeling van de Parelhoenderhoeve</span>
+       <Button href={flyerQuasir} class="red">Zorggeschil flyer Quasir</Button>
+    </li>
+
+  </ul>
+
+  <h3>Klachtenfunctionaris op afroep</h3>
+  <ul>
+    <li>Telefoonnummer: 06-484 455 38 (9.00 tot 17.00 uur ma t/m vr)</li>
+    <li>Email: bemiddeling@quasir.nl</li>
+  </ul>
+
+  <h3>Klachtencommissie Quasir</h3>
+
+  <h3>Stichting Zorggeschil</h3>
+</BaseLayout>
+
+<style>
+  h1 {
+    margin-bottom: 0.2em;
+  }
+  h2 {
+    margin-bottom: 1em;
+  }
+  h3 {
+    padding-top: 1em;
+  }
+
+  ul {
+    list-style: circle;
+    padding: 5px 25px;
+  }
+
+.downloadlijst, .downloadlijst > li {
+  /* list-style-type: none;
+  list-style-position:inside; */
+  margin:0;
+  padding:0;   
+}
+
+.downloadlijst {
+  display: flex;
+  flex-direction: column;
+  column-gap: 20px;
+}
+.downloadlijst > li {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 8px 0 2px 0;
+  border-bottom: 2px solid;
+}
+
+  ol {
+    padding: 5px 40px;
+    /* list-style-position: inside; */
+  }
+
+  #hoofdpaginafoto {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+  }
+</style>

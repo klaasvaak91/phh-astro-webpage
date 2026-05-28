@@ -1,0 +1,91 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import { SITE_DESCRIPTION, SITE_TITLE } from "@data/consts";
+import HeroImage from "@assets/pictures/parelhoenderhoeve-2.jpg";
+import { Image } from "astro:assets";
+import OpritFoto from "@assets/pictures/oprit.png";
+---
+
+<BaseLayout
+  pageTitle={SITE_TITLE}
+  pageDescription={SITE_DESCRIPTION}
+  heroImage={HeroImage}
+>
+  <h1>Voor wie is de Parelhoenderhoeve geschikt?</h1>
+  <h3>woon/zorginstelling de Parelhoenderhoeve</h3>
+  <p>
+    Onze zorg en begeleiding is gericht op mensen met een verstandelijke
+    beperking en psychiatrische problematiek.
+  </p>
+  <p>
+    De grootste groep bewoners op de Parelhoenderhoeve heeft een verstandelijke
+    beperking gecombineerd met psychiatrische problematiek. Vijf van onze
+    bewoners hebben het 22Q11 syndroom (ook wel VCF-syndroom genoemd) waarbij
+    sprake is van een aantal bijzondere kenmerken. Dat een aantal bewoners met
+    dit syndroom op één locatie woont is uniek. Het is wel van belang dat de
+    diagnose reeds bekend is en ook medicamenteus (indien geadviseerd door
+    psychiater) moet daarover consensus bestaan. De meeste bewoners die bij ons
+    komen hebben eerder op grotere instellingen gewoond. Daar ging het mis
+    doordat er vaak groot verloop was in personeel, waardoor het moeilijk werd
+    om aan begeleiders te kunnen hechten terwijl dat juist een belangrijk
+    component is. Bewoners met een verstandelijke beperking worden bekostigd
+    door middel van een PGB (Persoons Gebonden Budget) of ZIN (Zorg in Natura).
+  </p>
+  <p>
+    Mensen met een psychiatrische beperking: Naast de groep die een combinatie
+    van een verstandelijke beperking en psychiatrische aandoeningen hebben we
+    ook bewoners met alleen psychiatrische problematiek. Vaak is er sprake van
+    psychoses, maar ook autisme komt veel voor. Behandeling gebeurt meestal door
+    een psychiater van de GGZ. Wij hebben daar een intensieve samenwerking mee.
+    De bekostiging gaat via de WMO (Wet Maatschappelijke Ondersteuning) welke
+    geregeld wordt door de centrumgemeente Den Helder of via WLZ. Wij zijn
+    gecontracteerd met het Zorgkantoor.
+  </p>
+  <p>
+    Verstandelijk gehandicapten 2023: De Parelhoenderhoeve neemt mensen met een
+    verstandelijke beperking aan in de categorieën Vg 4 tm 6.
+  </p>
+  <p>
+    Mensen met 22q11 syndroom: Sommige mensen met het 22q11 syndroom hebben een
+    combinatie van beperkingen, zowel lichamelijk als verstandelijk als
+    psychiatrisch. Deze mensen hebben een soms complexe zorgvraag, door ervaring
+    en wonen en leven met mensen met 22q11 hebben we wel veel ervaring maar het
+    gaat niet vanzelf.
+  </p>
+  <p>
+    Psychiatrische problematiek: Hieronder kunnen onder andere mensen met autisme
+    en psychoses vallen. Mensen met verslaving alcohol en drugs kunnen pas
+    geplaatst worden nadat ze behandeld zijn voor de verslaving, of dienen zich
+    direct onder behandeling te stellen (Brijder) met abstinentie. Er geldt hier
+    een zero tolerance beleid. Potentiele bewoners (en / of mentor) gaan hier
+    vooraf vrijwillig mee akkoord indien zij hier willen wonen.
+  </p>
+
+  <Image src={OpritFoto} id="contactimage" alt="A description of my image." />
+</BaseLayout>
+
+<style>
+  h1 {
+    margin-bottom: 0.2em;
+  }
+  h2 {
+    margin-bottom: 1em;
+  }
+
+  ul {
+    list-style: circle;
+    padding: 5px 25px;
+  }
+  ol {
+    padding: 5px 40px;
+    /* list-style-position: inside; */
+  }
+
+  #contactimage {
+    display: block;
+    width: 95%;
+    height: auto;
+    margin: auto;
+    border-radius: 10px;
+  }
+</style>

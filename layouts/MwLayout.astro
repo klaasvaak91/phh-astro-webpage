@@ -1,0 +1,129 @@
+---
+import { getCollection, type CollectionEntry } from "astro:content";
+import MwPreview from "@components/MwPreviewCard.astro";
+
+const { frontmatter } = Astro.props;
+
+const convertedDate = new Date(frontmatter.data.date).toLocaleDateString(
+  "en-BE",
+  {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  },
+);
+---
+
+<p> Hier vind je meer informatie over {frontmatter.data.voornaam} {frontmatter.data.achternaam}</p>
+
+<a href="/overons/organisatie/team" class="" transition:name="blog-back-link">
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    fill="none"
+    viewBox="0 0 24 24"
+    width="24"
+    height="24"
+    stroke-width={1.5}
+    stroke="currentColor"
+    class="size-6 shrink-0"
+    aria-hidden="true"
+  >
+    <path
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"></path>
+  </svg>
+  Terug naar team pagina
+</a>
+
+<div class="card">
+  
+    <img src={frontmatter.data.imgUrl} alt="" style="width: 100%" />
+    <div class="container">
+    <h2>{frontmatter.data.voornaam} {frontmatter.data.achternaam}</h2>
+    <p class="title"></p>
+    <p>Werkzaam bij de Parelhoenderhoeve sind: {convertedDate}</p>
+    <p>Opleiding({frontmatter.data.niveau}): {frontmatter.data.opleiding} </p>
+    <p>Opleiding Instituut: {frontmatter.data.instituut}</p>
+    <p>
+      Behaalde certificaten: {
+        frontmatter.data.certificaten?.join(", ") || "Geen certificaten behaald"
+      }
+    </p>
+    <div>
+      {
+        frontmatter.data.tags.map((tag) => (
+          <a
+            class="border-secondary border-2 text-secondary text-sm py-1 px-4 rounded-md tag font-semibold"
+            href={`/overons/organisatie/team/tags/${tag}`}
+          >
+            {tag}
+          </a>
+        ))
+      }
+    </div>
+    <div style="margin: 24px 0;">
+      <a href="#"><i class="fa-brands fa-instagram"></i></a>
+      <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+    </div>
+    <slot />
+
+    <p><button>Contact</button></p>
+  </div>
+</div>
+
+<style>
+  article {
+    background: var(--mwpreviewcard-bg-color);
+    margin: 0 auto;
+    padding: 10px 15px;
+
+    border-radius: 20px;
+    box-shadow: 3.4px 6.9px 6.9px hsl(0deg 0% 0% / 0.39);
+    color: inherit; /* blue colors for links too */
+    text-decoration: inherit; /* no underline */
+  }
+
+  .card {
+    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2);
+    max-width: 700px;
+    margin: auto;
+
+    font-family: poppins, Helvetica, sans-serif;
+  }
+  .container {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 2px;
+    align-items: center;
+    background: #ffffff;
+  }
+  .title {
+    color: grey;
+    font-size: 18px;
+  }
+  button {
+    border: none;
+    outline: 0;
+    display: inline-block;
+    padding: 8px;
+    color: white;
+    background-color: #000;
+    text-align: center;
+    cursor: pointer;
+    width: 100%;
+    font-size: 18px;
+  }
+  a {
+    padding-right: 5px;
+    text-decoration: none;
+    font-size: 16px;
+    font-family: poppins;
+    color: black;
+  }
+  button:hover,
+  a:hover {
+    opacity: 0.7;
+  }
+</style>

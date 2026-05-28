@@ -1,0 +1,82 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "@layouts/BaseLayout.astro";
+import { SITE_DESCRIPTION, SITE_TITLE } from "@data/consts";
+import MwPreviewCard from "@components/MwPreviewCard.astro";
+import TagsButtonList from "@components/TagsButtonList.astro";
+import HeroImage from "@assets/pictures/samcitygroepfoto1.png";
+//import { Image } from "astro:assets";
+
+const team = await getCollection("team");
+const tags = team
+  .map((mw) => mw.data.tags)
+  .flat()
+  .reduce(function (result, c) {
+    //.reduce<{ [key: string]: number }>(function (result, c) {
+    var count = result[c] || 0;
+    result[c] = count + 1;
+    return result;
+  }, {});
+const sortedMws = team.sort(
+  (a, b) => +new Date(b.data.date) - +new Date(a.data.date),
+);
+---
+
+<BaseLayout
+  pageTitle={SITE_TITLE}
+  pageDescription={SITE_DESCRIPTION}
+  heroImage={HeroImage}
+  heroImageWidth="70%"
+>
+  <h1>Medewerkers</h1>
+  <h2>Phh Collectief</h2>
+
+  <p>
+    In totaal werken er bij de Parelhoenderhoeve rond de twintig mensen, en per
+    dag zijn er vaak wel 7-9 collega's aanwezig. Hieronder kunt u een lijst van
+    onze collega' s zien en eventueel filteren op verantwoordelijkheden of taken
+    die zij hebben. Indien u interesse heeft in een baan dan verwijs ik u graag
+    door naar onze pagina ... We staan altijd open voor open sollicitaties!
+    Zeker voor mensen die onze kernwaarden delen, zoals een open
+    aanspreekcultuur, veiligheid hoog in het aanzien hebben, ook onder collegas,
+    flexibiliteit, en die een baan zoeken voor een langere periode. Het liefst
+    niet korter dan 4 jaar.
+  </p>
+
+  <h3>Collage:</h3>
+  Werkzaamheden of verantwoordelijkheden:
+  <TagsButtonList tags={tags} />
+  <!-- {
+      team.map((post) => (
+        <MwPreviewCard url={`/posts/${post.id}/`} title={post.data.title} />
+      ))
+    }   -->
+
+  <div class="cards">
+    {sortedMws.map((mw, i) => <MwPreviewCard {mw} index={i} />)}
+  </div>
+</BaseLayout>
+
+<style>
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    margin-top: 50px;
+    /* max-width: fit-content; */
+    /* margin: 50 50; */
+    /* padding: 20px; */
+    gap: 20px;
+  }
+
+  h1 {
+    margin-bottom: 0.2em;
+  }
+  h2 {
+    margin-bottom: 1em;
+  }
+
+  ul {
+    list-style: circle;
+    padding: 5px 25px;
+  }
+</style>

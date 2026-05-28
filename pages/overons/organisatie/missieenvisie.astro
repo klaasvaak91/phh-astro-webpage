@@ -1,0 +1,123 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import { SITE_DESCRIPTION, SITE_TITLE } from "@data/consts";
+import HeroImage from "@assets/pictures/parelhoenderhoeve-2.jpg";
+import Button from "@components/Button.astro";
+import klachtenregelingphh from "@assets/files/klachtenregelingPhh2022.docx?url";
+import flyerQuasir from "@assets/files/Zorggeschil-flyer-CLIENT.pdf?url";
+---
+
+<BaseLayout
+  pageTitle={SITE_TITLE}
+  pageDescription={SITE_DESCRIPTION}
+  heroImage={HeroImage}
+>
+  <h1>Missie en visie</h1>
+  <h2>Woon/zorginstelling de Parelhoenderhoeve</h2>
+  <h3>Missie</h3>
+  <p>
+    Onze missie is mensen met grote moeilijkheden om zichzelf te waarderen,
+    eerst eens goed tot rust te laten komen bij zichzelf en steeds weer te
+    vertalen wat zij voelen, net zo lang totdat zij zich geaccepteerd voelen, en
+    zij zich ook echt gekend weten.
+  </p>
+  <p>
+    Dit kan bij mensen met 22q11-syndroom, of psychische stress, jaren duren.
+    Een gevoel van ‘éindelijk thuis komen’ vormt daarna de start van ook weer
+    een leven opbouwen dat als zinvol beleefd wordt. Iedereen heeft naast zwakke
+    ook sterke punten, de zwakkere punten helpen we bij, en de sterke worden
+    meer naar voren geschoven bij dagbesteding zodat er automatisch meer
+    voldoening ontstaat. Bewoners genieten enorm van samen met begeleider
+    wandelen, zwemmen, museum bezoeken, koken of shoppen, koffie drinken en de
+    maaltijd gebruiken. De gezamenlijke ruimte is, en blijft een veilige plek
+    voor iedereen. Bewoner die dit niet gestand kan doen wordt begeleid naar
+    haar/zijn kamer, en adhv wat deze aankan, weer op de groep toegelaten. <b>Nr 1
+    = sociale en fysieke veiligheid.</b> Dat is ook nr 2 en nr 3.
+  </p>
+
+  <p>
+    Dit doen we met duidelijke structuur bieden gedurende de dag, ook in de
+    weekenden. Hierbij zijn er steeds wisselende momenten van zelf op je
+    appartement, en weer samen op de groep of met een klein groepje.
+    Activiteiten worden de gehele dag aangeboden op gebied van wandelen,
+    expressie tekenen en keramiek, textiel met naaimachines, gezond koken, sport
+    en spel.
+  </p>
+  <p>
+    Naast de ADL begeleiding persoonlijke hygiene, wordt ook aandacht besteed
+    aan gezond bewegen en gezond eten; aan onderhouden van de eigen kamer en
+    gezamenlijke ruimtes, boodschappen, wat vaak individueel of in klein groepje
+    wordt gedaan. Begeleider leeft met de bewoner samen gedurende de dag zodat
+    hier niet het gevoel ontstaat van “werken in shiften’, bij de medewerkers is
+    ook bekend dat er niet een aparte medewerker-ruimte is, wie wil typen of
+    even noteren kan zich in de gezelschaps ruimte even terug trekken in een
+    hoekje, of aan tafel. Het is ook niet de bedoeling dat begeleiders lopen te
+    rennen om al het werk af te krijgen: prioriteren zodanig dat wat moet, dat
+    komt af, en wat ook morgen kan, doen we morgen want dit is ‘thuis’ voor onze
+    bewoners en geen station waar begeleider de trein moet halen en bewoners
+    eenzaam achter blijven. Dit biedt ook rust aan de begeleiders, en mocht het
+    nodig zijn met voorbereiden koken etc om bewoners in te zetten: dat zou
+    moeder/vader thuis ook doen dus dat is hier ook de gang van zaken.
+  </p>
+
+  <h3>Visie</h3>
+  <p>
+    We zijn en blijven een woon-zorg plek voor maximaal 20 mensen, twee groepen.
+    Om het erf overzichtelijk, de sfeer gemoedelijk, en de contacten beperkt te
+    houden. Je kunt samen met iemand iets doen. Maar het mag ook soms gewoon
+    alleen. We hebben twee auto’s op het erf klaar staan voor de diverse buiten
+    de deur activiteiten en boodschappen.
+  </p>
+
+  <p>
+    Wegens de aard van onze bewoners met diverse indicaties, en onze manier van
+    leven met de bewoners, bieden wij woon-zorg aan vanaf Wlz 3, en vanaf Pgb 6.
+    We hebben ook Wlz 4 en Wlz 5; in beperkte aantal, omdat het belangrijk is om
+    aan deze mensen echt individuele trajecten op en parallel aan de groep te
+    kunnen laten volgen. Bij de Wlz 5 is een langdurige (meerjarige)
+    voorbereiding met GGZ nodig, en is een voorwaarde dat client een volledig
+    commitment aflegt alvorens te kunnen komen wonen. GGz 4 is bij client met
+    recidiverend ernstige anorexia. Naast Pgb 6 hebben we ook PGB 7, bij primair
+    autisme met moeilijk verstaanbaar gedrag en fysieke agressie, of bij 22Q11,
+    met hoog dwangniveau en dreiging middels agressie of middels bijvoorbeeld een
+    epileptische aanval.
+  </p>
+  <p>
+    Kortom: de Parelhoenderhoeve richt zich als kleinschalige
+    woon-zorginstelling op woonbegeleiding, coaching, behandeling van bewoners
+    met het 22q11 syndroom met onze eigen methode, specialiseert zich in
+    begeleidingsvraag van daaruit voortvloeiende gedragsproblemen en bouwt
+    verdere ervaring op in werkzaamheid van de daartoe door psychiaters
+    voorgeschreven medicijnen. Aan instellingen in het land, (Appingedam,
+    NieuweNiedorp) met een vraag over 22Q11 kunnen we ter plaatse adviezen
+    geven.
+  </p>
+</BaseLayout>
+
+<style>
+  h1 {
+    margin-bottom: 0.2em;
+  }
+  h2 {
+    margin-bottom: 1em;
+  }
+  h3 {
+    padding-top: 1em;
+  }
+
+  ul {
+    list-style: circle;
+    padding: 5px 25px;
+  }
+
+  ol {
+    padding: 5px 40px;
+    /* list-style-position: inside; */
+  }
+
+  #hoofdpaginafoto {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+  }
+</style>

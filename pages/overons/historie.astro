@@ -1,0 +1,154 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import { SITE_DESCRIPTION, SITE_TITLE } from "@data/consts";
+import HeroImage from "@assets/pictures/parelhoenderhoeve-2.jpg";
+import { Image } from "astro:assets";
+import OudersFoto from "@assets/pictures/grondleggers.jpg";
+import begin1 from "@assets/pictures/agathatuin.jpg";
+import begin2 from "@assets/pictures/grootemanboerderij.jpg";
+import kapschuur1 from "@assets/pictures/kapschuurbouw1.jpg";
+import kapschuur2 from "@assets/pictures/kapschuurbouw2.jpg";
+---
+
+<BaseLayout
+  pageTitle={SITE_TITLE}
+  pageDescription={SITE_DESCRIPTION}
+  heroImage={HeroImage}
+>
+  <h1>Historie</h1>
+  <h2>Woon/zorginstelling de Parelhoenderhoeve</h2>
+
+  <Image src={OudersFoto} id="foto1" alt="A description of my image." />
+
+  <h3>De Grondleggers</h3>
+  <p>
+    Agatha Boon en Ralph Koeleman. Met ons gezin (uiteindelijk 6 kinderen)
+    hebben we ons in 1991gevestigd in Middenmeer. Na een aantal jaren, rond
+    1997, kwam van onze zoon Joost, met een handicap-22q11 geboren, een zware
+    zorgvraag die we in die tijd met werk en kleine kinderen niet met voldoening
+    konden beantwoorden. Het besef rijpte dat dit op een boerderij in de
+    toekomst wel zou kunnen en in 1998 kochten we boerderij op de Tussenweg, die
+    we geheel verbouwden. Rond 2004 kwamen er steeds meer berichten over
+    Agriport, lang verhaal kort : onze plek op de Tussenweg kwam in het gedrang
+    en er moest weer een boerderij gezocht worden, en verbouwd. Na aankoop in
+    2006 werd de Woon-Zorginstelling Parelhoenderhoeve op de Schelpenbolweg in
+    2007 verbouwd en in de herfst van 2008 in gebruik genomen, voor 9 bewoners,
+    als één-mans bedrijf door Agatha.
+  </p>
+
+  <p>
+    Wij zijn beiden in Utrecht afgestudeerd. Agatha: andragologie (filosofie,
+    wetenschapstheorie en klinische psychologie) in 1979, Ralph geneeskunde 1980
+    en tropengeneeskunde in 1982 en daarna uitgezonden naar Afrika. Naar missie
+    ziekenhuis in Kamuli in Uganda, waar we beiden 3 jaar gewerkt hebben.
+    Daarnaast hebben we veel rondgetrokken in de uitgestrekte Afrikaanse
+    natuurgebieden en vele dieren gezien, natuurlijk de ‘Big Five’, maar ook
+    prachtige vogels. De parelhoender was een overal opduikend prachtige
+    steppevogel, het liep in hele families bij elkaar, struinend door de
+    graslanden. De toom parelhoenders werd voor ons het symbool voor “gezin”.
+  </p>
+  <h3>2007-2008</h3>
+  <p>
+    In deze periode zijn wij verhuisd van de Tussenweg naar de Schelpenbolweg.
+    Omdat de boerderij vol in de verbouwing zat, uitgevoerd door aannemer
+    Grooteman, woonden wij in een verblijfsruimte die wij zelf in de schuur op
+    het nieuwe perceel getimmerd hadden. plaats hier 2 fotos van de verbouwing
+    van de boerderij
+  </p>
+
+  <div class="container">
+    <Image src={begin1} class="foto" alt="A description of my image." />
+    <Image src={begin2} class="foto" alt="A description of my image." />
+  </div>
+
+  <h3>2008-2014</h3>
+
+  <p>
+    verhaaltje over de eerste bewoners/ plaats hier twee foto's van periode
+    2009-2013
+  </p>
+
+  <p>
+    Toen we voor Joost ons zorgproject oprichtten, vroeg de psychiater van de
+    V.U. al of we gelijk voor nog 6 mensen met dit syndroom een woonplek konden
+    bieden, omdat dit voor deze doelgroep een echt moeilijk proces bleek. Onder
+    andere door moeilijk te begrijpen gedrag, hevige angsten, en autisme.
+    Hierdoor onderhielden we naast met Prof.Dr.T. van Amelsvoort, een autoriteit
+    in Nederland op het gebied van dit syndroom, ook nauw contact met GGZ
+    Schagen. Medicatie en verwijzing had ook tot gevolg dat er vanuit Schagen
+    regelmatig verzoeken kwamen om cliënten te mogen plaatsen. Dit heeft erin
+    geresulteerd dat de boerderij, zoals die in 2008 open ging, te klein werd.
+    Samen met bouwkundig adviseurs is zo nagedacht in welke vorm uitbreiding kon
+    plaatsvinden.
+  </p>
+
+  <h3>2014-2022</h3>
+  <p>
+    In 2014 is uitbreiding met 6 appartementen gestart, bewoond sinds september
+    2016. Enkele jaren later zijn er twee kleine appartementen bijgekomen in een
+    chalet.
+  </p>
+  <p>plaats hier fotos van 6app, kantine en chalets</p>
+  <h3>2022 - heden</h3>
+
+  <p>verhaaltje over keukenverbouwing + 2 fotos</p>
+  <p>
+    De ideeen over een ruime schuur waren er al langer maar dankzij Corona
+    kwamen deze in een stroomversnelling. Plekken buiten de boerderij werden
+    dankzij de lockdowns minder goed bereikbaar en het is niet altijd mooi weer
+    om lekker buiten te klussen. Om deze reden is er een kapschuur gekomen die
+    in 2024 opgeleverd is. Deze staat in de zuid-oost hoek van het terrein. Hier
+    kan lekker met de handen geklusd worden en ook bij slecht weer kunnen
+    bepaalde buitenactiviteiten gedeeltelijk overdekt plaatsvinden
+  </p>
+  <div class="container">
+    <Image src={kapschuur1} class="foto" alt="A description of my image." />
+    <Image src={kapschuur2} class="foto" alt="A description of my image." />
+  </div>
+</BaseLayout>
+
+<style>
+  h1 {
+    margin-bottom: 0.2em;
+  }
+  h2 {
+    margin-bottom: 1em;
+  }
+
+  ul {
+    list-style: circle;
+    padding: 5px 25px;
+  }
+  ol {
+    padding: 5px 40px;
+    /* list-style-position: inside; */
+  }
+
+  #foto1 {
+    display: block;
+    width: 80%;
+    margin: auto;
+    margin-top: 5em;
+    margin-bottom: 2em;
+    height: auto;
+    border-radius: 10px;
+  }
+
+  .container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+  }
+
+  .foto {
+    flex: none;
+    width: 100%;
+    height: auto;
+  }
+  @media screen and (min-width: 800px) {
+    .foto {
+      width: calc(50% - 10px);
+    }
+  }
+</style>

@@ -1,0 +1,77 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "@layouts/BaseLayout.astro";
+import { SITE_DESCRIPTION, SITE_TITLE } from "@data/consts";
+import PostpreviewCard from "@components/PostPreviewCard.astro";
+import TagsButtonList from "@components/TagsButtonList.astro";
+import HeroImage from "@assets/pictures/samcitygroepfoto1.png";
+//import { Image } from "astro:assets";
+
+const nieuwsblog = await getCollection("nieuwsblog");
+const tags = nieuwsblog
+  .map((post) => post.data.tags)
+  .flat()
+  .reduce(function (result, c) {
+    //.reduce<{ [key: string]: number }>(function (result, c) {
+    var count = result[c] || 0;
+    result[c] = count + 1;
+    return result;
+  }, {});
+const sortedPosts = nieuwsblog.sort(
+  (a, b) => +new Date(b.data.date) - +new Date(a.data.date),
+);
+---
+
+<BaseLayout
+  pageTitle={SITE_TITLE}
+  pageDescription={SITE_DESCRIPTION}
+  heroImage={HeroImage}
+  heroImageWidth="70%"
+>
+  <h1>Nieuws en blog</h1>
+  <h2>berichten</h2>
+
+  <p>
+    Hier vind je het laatste nieuws en blogberichten over de Parelhoenderhoeve.
+    We delen hier graag onze verhalen, ervaringen en inzichten met jou. Blijf op
+    de hoogte van onze activiteiten, projecten en evenementen door regelmatig
+    een kijkje te nemen op deze pagina.
+  </p>
+
+  <h3>Tags:</h3>
+
+  <TagsButtonList tags={tags} />
+  <!-- {
+      team.map((post) => (
+        <MwPreviewCard url={`/posts/${post.id}/`} title={post.data.title} />
+      ))
+    }   -->
+
+  <div class="cards">
+    {sortedPosts.map((post, i) => <PostpreviewCard {post} index={i} />)}
+  </div>
+</BaseLayout>
+
+<style>
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(450px, 1fr));
+    margin-top: 50px;
+    /* max-width: fit-content; */
+    /* margin: 50 50; */
+    /* padding: 20px; */
+    gap: 70px;
+  }
+
+  h1 {
+    margin-bottom: 0.2em;
+  }
+  h2 {
+    margin-bottom: 1em;
+  }
+
+  ul {
+    list-style: circle;
+    padding: 5px 25px;
+  }
+</style>

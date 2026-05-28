@@ -1,0 +1,88 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import { SITE_DESCRIPTION, SITE_TITLE } from "@data/consts";
+import HeroImage from "@assets/pictures/parelhoenderhoeve-2.jpg";
+import Button from "@components/Button.astro";
+import aanmeld from "@assets/files/aanmeldformulier.pdf?url";
+---
+
+<BaseLayout
+  pageTitle={SITE_TITLE}
+  pageDescription={SITE_DESCRIPTION}
+  heroImage={HeroImage}
+>
+  <h1>Aanmelden</h1>
+  <h2>woon/zorginstelling de Parelhoenderhoeve</h2>
+  <p>
+    Indien u uzelf of iemand anders wilt aanmelden dan kan dat door het
+    aanmeldformulier onderaan deze pagina naar ons toe te sturen. Het verzenden
+    kan per post of, wat onze voorkeur heeft, digitaal. Wij verzoeken u om met
+    de volgende punten rekening te houden:
+  </p>
+
+  <ol>
+    <li>
+      Dat wij soms niet de zorg kunnen bieden waar u, of de degene die zich
+      aanmeldt, behoefte aan heeft. Dit staat beschreven in de
+      <a href="/zorg/aanmeldproces/uitsluitcriteria">uitsluitcriteria</a>.
+      <li>
+        In het algemeen is er weinig verloop in de bewoners van de
+        Parelhoenderhoeve. Indien het een beschermd wonen aanmelding betreft
+        betekent dit dus dat er hoogstwaarschijnlijk niet direct een plek
+        beschikbaar is. In dit geval kan degene die zich aanmeldt ervoor kiezen
+        om op de wachtlijst te komen nadat de Parelhoenderhoeve heeft beoordeeld
+        dat de aanmelding voldoet aan de uitsluitcriteria en passend is voor op
+        de woongroep.
+      </li>
+      <li>
+        Op de Parelhoenderhoeve hebben we verschillende soorten kamers, studio's
+        en appartementen. Soms liggen de wensen en het aanbod niet op één lijn,
+        hierdoor kan de wachttijd ook anders uitvallen.
+      </li>
+      <li>
+        Voor aanmeldingen met een zwaardere zorgvraag, bijvoorbeeld door
+        comorbiditeiten of complexe stoornissen, kunnen de wachttijden anders
+        uitvallen. Hier zullen wij transparant en open met u over communiceren.
+      </li>
+      <li>
+        In het aanmeldformulier vragen wij om extra documenten. Deze kunt u
+        samen met het aanmeldformulier naar ons sturen. Indien de aanmelding
+        niet volledig is dan kunnen wij deze niet in behandeling nemen.
+      </li>
+      <li>
+        Soms kan het zo zijn dat het wat langer duurt voordat de aanmelding
+        wordt opgepakt. In dit geval kunt u even bellen als daar behoefte aan
+        is.
+      </li>
+    </li>
+  </ol>
+
+  <p>
+    Download hier het aanmeldformulier. <Button href={aanmeld} class="red"
+      >Aanmeldformulier</Button
+    >
+  </p>
+
+  <style>
+    h1 {
+      margin-bottom: 0.2em;
+    }
+    h2 {
+      margin-bottom: 1em;
+    }
+
+    ol {
+      padding: 5px 40px;
+      /* list-style-position: inside; */
+    }
+
+    /* h3 {
+        
+        padding-inline: max(1rem, calc((100% - 80ch) / 2));
+        
+    } */
+    div {
+      padding-inline: max(1rem, calc((100% - 80ch) / 2));
+    }
+  </style>
+</BaseLayout>

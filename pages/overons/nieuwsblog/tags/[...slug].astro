@@ -1,0 +1,77 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "@layouts/BaseLayout.astro";
+import PostreviewCard from "@components/PostPreviewCard.astro";
+import TagsButtonList from "@components/TagsButtonList.astro";
+import HeroImage from "@assets/pictures/parelhoenderhoeve-2.jpg";
+const team = await getCollection("team");
+
+const tags = team
+  .map((blog) => blog.data.tags)
+  .flat()
+  .reduce(function (result, c) {
+    var count = result[c] || 0;
+    result[c] = count + 1;
+    return result;
+  }, {});
+
+export async function getStaticPaths() {
+  const team = await getCollection("team", (mw) => mw.data.draft !== true);
+  return [...new Set(team.map((mw) => mw.data.tags).flat())].map((tag) => ({
+    params: { slug: tag },
+  }));
+}
+
+const { slug } = Astro.params;
+
+if (!slug) {
+  return Astro.redirect("/404");
+}
+const allBlogPostsWithTag = team.filter((mw) =>
+  mw.data.tags.some((tag) => tag === slug),
+);
+if (allBlogPostsWithTag.length === 0) {
+  return Astro.redirect("/404");
+}
+const postsWithTag = await Promise.all(
+  allBlogPostsWithTag.sort(
+    (a, b) => +new Date(b.data.date) - +new Date(a.data.date),
+  ),
+);
+---
+
+<BaseLayout pageTitle={slug} pageDescription={"jo"} heroImage={HeroImage}>
+  <h1>Medewerkers</h1>
+  <h2>Phh Collectief</h2>
+
+  <p>Zie hier alle medewerkers die onder het label <strong>{slug}</strong> vallen.</p>
+  <!-- <ul>
+    { tag.map((post) => <MwPreviewCard url={`/team/${post.id}/`} title={post.data.naam} />) }
+  </ul> -->
+
+  <TagsButtonList tags={tags} slug={slug} />
+
+  <ul class="list">
+    {
+      postsWithTag.map((mw, i) => {
+        return (
+          <li>
+            {" "}
+            <MwPreviewCard {mw} index={i} />{" "}
+          </li>
+        );
+      })
+    }
+  </ul>
+</BaseLayout>
+
+<style>
+  .list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(370px, 1fr));
+    /* max-width: fit-content; */
+    margin: 50px auto;
+    /* padding: 20px; */
+    gap: 20px;
+  }
+</style>

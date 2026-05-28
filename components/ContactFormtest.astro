@@ -1,0 +1,176 @@
+---
+
+---
+
+<form class="contact-form" enctype="multipart/form-data">
+  <!-- <form class="contact-form" ></form> -->
+  <label for="name">FORMULIER WERKT NOG NIET:</label>
+  <input type="text" id="name" name="name" placeholder="e.g. Klaas Bakker" /><br /><br />
+  <label for="email">Email:</label>
+  <input type="text" id="email" name="email" /><br /><br />
+  <label for="subject">Subject:</label>
+  <textarea id="subject" name="subject"></textarea><br /><br />
+  <label for="onderwerp">Kies een onderwerp:</label>
+  <select id="onderwerp" name="onderwerp">
+    <option value="aanmelding">Aanmelden bij de Parelhoenderhoeve</option>
+    <option value="overigevraag">Overige vraag</option>
+    <option value="fiat">Vraag mbt aanmelding</option>
+    <option value="audi">Audi</option>
+    <option value="audi">Vraag mbt winkel</option>
+  </select><br /><br />
+  <label for="message">Message:</label>
+  <textarea id="message" name="message" placeholder="type hier uw bericht"></textarea><br />
+  <label for="attachment">Attachment:</label>
+  <input type="file" id="attachments" name="attachments" multiple /><br /><br />
+  <div
+    class="g-recaptcha"
+    data-sitekey="6LdczGssAAAAAMfjwkQIN40AjebuwzaDWRqrg9ma"
+  >
+  </div><br />
+  <button id="button" type="submit">Verstuur bericht</button>
+</form>
+
+<style>
+  form {
+    max-width: 500px;
+    margin: 50px auto;
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 5px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  }
+  label {
+    display: block;
+    margin-bottom: 5px;
+  }
+  input[type="text"],
+  input[type="email"],
+  textarea,
+  input[type="file"] {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+  }
+  textarea {
+    height: 100px;
+  }
+  button[type="submit"] {
+    background-color: #4caf50;
+    color: #fff;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  button[type="submit"]:hover {
+    background-color: #45a049;
+  }
+</style>
+<!-- <script>console.log('werkt dit wel')</script> -->
+
+<script is:inline src="https://www.google.com/recaptcha/api.js" async defer
+></script>
+
+<script is:inline>
+  console.log("werktdit");
+
+  const Button = document.getElementById("button");
+  const contactForm = document.querySelector(".contact-form");
+  const name = document.getElementById("name");
+  const email = document.getElementById("email");
+  const subject = document.getElementById("subject");
+  const message = document.getElementById("message");
+  const attachment = document.getElementById("attachments");
+
+  Button.addEventListener("click", async (e) => {
+    e.preventDefault();
+    console.log("verzenden beridht");
+    // const recaptchaToken = grecaptcha.getResponse();
+
+    // if (!recaptchaToken) {
+    //   alert("voltooi aub de recaptcha");
+    //   return;
+    // }
+    console.log("blijkbaar recaptcha token?");
+    const formData = {
+      name: name.value,
+      email: email.value,
+      subject: subject.value,
+      message: message.value,
+    //   "g-recaptcha-response": recaptchaToken,
+    };
+    // const url = new URL("http://localhost:3000");
+    // try {
+    //   const response = await fetch("http://localhost:3000/send-email", {
+    //     method: "POST",
+    //     headers: {
+    //       "Content-Type": "application/json",
+    //     },
+    //     body: JSON.stringify(formData),
+    //   });
+
+    //   const result = await response.json();
+    //   if (!response.ok) {
+    //     alert(`failed to send message: ${result.message}`);
+    //     return;
+    //   }
+
+    //   if (result.status === "succes") {
+    //     alert(result.message);
+    //   }
+    // } catch (error) {
+    //   console.error("error", error);
+    //   alert("netwerk fouten");
+    // }
+
+
+
+    let fd = new FormData();
+    fd.append('foo', 'bar')
+    fd.append('name', name.value)
+    fd.append('email', email.value)
+    fd.append('subject', subject.value)
+    fd.append('message', message.value)
+    fd.append('file', attachment.value[0])
+    // fd.append(Object.entries(formData)[1])
+    // fd.append(Object.entries(formData)[2])
+    // fd.append(Object.entries(formData)[3])
+
+    console.log(fd)
+    let url = "http://localhost:3000/send-email"
+    let req = new Request(url, {
+        body: fd,
+        // headers: history,
+        method: 'post'
+    })
+    fetch(req)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  });
+</script>

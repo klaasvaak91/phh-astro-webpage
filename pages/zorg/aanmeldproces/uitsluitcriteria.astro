@@ -1,0 +1,73 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import { SITE_DESCRIPTION, SITE_TITLE } from "@data/consts";
+import { Image } from "astro:assets";
+import AboutHeroImage from "@assets/pictures/parelhoenderhoeve-2.jpg";
+import ContactImage from "@assets/pictures/LuchtfotoBoerderijSneeuw.jpg";
+---
+
+<BaseLayout
+  pageTitle={SITE_TITLE}
+  pageDescription={SITE_DESCRIPTION}
+  heroImage={AboutHeroImage}
+>
+  <h1>Uitsluitcriteria</h1>
+  <h2>woon/zorginstelling de Parelhoenderhoeve</h2>
+  <p>
+Er zijn situaties waarin de Parelhoenderhoeve kan besluiten de zorgvraag niet te accepteren. Gezien het open karakter van onze boerderij kunnen wij helaas niet iedereen hulp aanbieden. Wij wonen hier zelf met andere kwetsbare bewoners.
+
+Wanneer de situatie rond de zorgvraag maakt dat de veiligheid van de bewoners in het geding is;
+
+Wanneer de situatie rond de zorgvraag dusdanig moeilijk / zwaar is dat de Parelhoenderhoeve onvoldoende kwaliteit en/of kwantiteit van zorg kan garanderen.
+
+Cliënten die niet passen binnen de woonvorm van de Parelhoenderhoeve zijn:</p>
+
+<ul>
+  <li>Cliënt die een acuut gevaar voor zichzelf of medebewoners van de Parelhoenderhoeve vormt. Bijvoorbeeld wegens ernstige en chronische psychose;</li>
+  <li>Cliënt met een significante lichamelijke beperking, ivm vluchtwegen, opstapjes e.d. (dit in overleg met de brandweer);</li>
+  <li>Cliënt met suïcidaal gedrag die normen en waarden tav leefgroep ‘voorbij’ is;</li>
+  <li>Cliënt met zware agressie problematiek, of een ernstige gedragsstoornis, waardoor cliënt zichzelf of anderen in gevaar brengt;</li>
+  <li>Cliënt die weigert deel te nemen aan de huis- en leefregels en groepsafspraken</li>
+  <li>Cliënt die de aangeboden hulp helemaal niet kan accepteren;</li>
+  <li>Client die een isoleer nodig heeft;</li>
+  <li>Client met snachts (na 21.00) verpleeg of zorgvraag zodanig dat echte nachtdienst gedraaid wordt;</li>
+  <li>Client die voortdurend intensieve verpleging (stoma’s) nodig heeft.</li>
+</ul>
+
+<!-- <p>Zie voor een uitgebreidere lijst de algemene voorwaarden. </p> -->
+
+<Image src={ContactImage} id="contactimage" alt="A description of my image." />
+
+
+
+</BaseLayout>
+
+
+
+<style>
+
+  h1 {margin-bottom: 0.2em;}
+   h2 {margin-bottom: 1em;}
+
+  ul {
+    list-style: circle;
+    padding: 5px 25px;
+    
+  }
+  ol {
+    padding: 5px 40px;
+    /* list-style-position: inside; */
+  }
+
+  .map-container {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    height: 450px;
+  }
+  #contactimage {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+  }
+</style>

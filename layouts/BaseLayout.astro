@@ -1,0 +1,53 @@
+---
+// components
+import { Image } from "astro:assets";
+import MainHead from "../components/MainHead.astro";
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+const { pageTitle, siteDescription, heroImage, heroImageWidth = "100%" } = Astro.props;
+
+
+
+// styles
+import "../styles/styles.css";
+---
+
+<!doctype html>
+<html lang="en">
+  <MainHead pageTitle={pageTitle} siteDescription={siteDescription} />
+  <body>
+    <Header />
+
+    <main>
+      <div class="hero-image">
+        {
+          heroImage && (
+            <Image width={1920} height={300} src={heroImage} alt="" />
+          )
+        }
+      </div>
+      <div class="content"><slot /></div>
+    </main>
+    <Footer />
+  </body>
+</html>
+
+<style define:vars={{ heroImageWidth }}>
+  .hero-image {
+    width: 100%;
+  }
+  .hero-image img {
+    display: block;
+    width: var(--heroImageWidth);
+    margin: 0 auto;
+    border-radius: 2px;
+
+  }
+
+  .content {
+    padding-top: 80px;
+    padding-inline: max(1rem, calc((100% - 85ch) / 2));
+    padding-bottom: 2em;
+
+  }
+</style>
